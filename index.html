@@ -1122,7 +1122,7 @@
     }
 
     function imgPath(step) {
-      return `./3_Полный_порядок_конспекта/${step.file}`;
+      return `./pages/${String(step.id).padStart(2, "0")}.jpg`;
     }
 
     function renderStep(idx) {
