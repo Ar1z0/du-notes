@@ -482,6 +482,7 @@
 
       <nav>
         <button class="active" data-tab="route">Поэтапный маршрут (46)</button>
+        <button data-tab="smart">Экономный допис (~22 стр.)</button>
         <button data-tab="missing">Только то, что дописать (30)</button>
       </nav>
 
@@ -561,7 +562,76 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ТОЛЬКО ЧТО ДОПИСАТЬ (30) ==================== -->
+    <!-- ==================== TAB 2: ЭКОНОМНЫЙ ДОПИС (~22 СТР.) ==================== -->
+    <section id="tab-smart" class="hidden">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">Без дублирования того, что у тебя уже есть · Экономия ~7–8 страниц</div>
+          <h1>Экономный поэтапный допис</h1>
+        </div>
+        <div class="tools">
+          <span class="badge-seed" id="smart-volume-badge">Реально писать: ~22.5 стр. из 30</span>
+          <button class="outline" id="btn-smart-next-undone">Следующий неготовый →</button>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="box canvas">
+          <div class="line">
+            <strong id="smart-filename" style="font-size:0.88rem; color:var(--ink);">Загрузка...</strong>
+            <span class="quiet" id="smart-source">...</span>
+          </div>
+          <div class="dots">
+            <img id="smart-img" class="photo-preview" src="" alt="Страница конспекта" title="Нажми, чтобы увеличить">
+          </div>
+          <div class="canvasfoot">
+            <span id="smart-foot-mode">—</span>
+            <span id="smart-foot-save">—</span>
+            <a id="smart-foot-open" class="right-link" href="#" target="_blank">Открыть фото в новой вкладке ↗</a>
+          </div>
+        </div>
+
+        <div class="box question">
+          <div class="line">
+            <span class="counter" id="smart-counter">1 из 30</span>
+            <span class="step-kind kind-write" id="smart-badge">ДОПИСАТЬ</span>
+          </div>
+
+          <h2 class="step-title" id="smart-title">Тема</h2>
+
+          <div class="action-callout info hidden" id="smart-skip-box" style="margin-top:12px;"></div>
+
+          <div class="nb-sheet" id="smart-content">
+            Загрузка...
+          </div>
+
+          <div class="action-callout write" id="smart-action">
+            Инструкция...
+          </div>
+
+          <div class="step-footer">
+            <div style="display:flex; gap:8px;">
+              <button class="outline" id="btn-smart-prev">← Назад</button>
+              <button class="outline" id="btn-smart-next">Далее →</button>
+            </div>
+            <button class="primary" id="btn-smart-done">Дописал ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box steps-card">
+        <div class="line" style="flex-wrap:wrap;">
+          <h3>Страницы для дописывания (с учётом сокращений)</h3>
+          <div style="display:flex; gap:14px; font-size:0.82rem; color:var(--muted);">
+            <span><span class="tag-dot dot-write" style="display:inline-block; margin-right:5px;"></span>Целиком (23)</span>
+            <span><span class="tag-dot dot-user" style="display:inline-block; margin-right:5px;"></span>Только часть / пропуск (7)</span>
+          </div>
+        </div>
+        <div class="steps-grid" id="smart-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ТОЛЬКО ЧТО ДОПИСАТЬ (30) ==================== -->
     <section id="tab-missing" class="hidden">
       <div class="pagehead">
         <div>
@@ -1255,12 +1325,169 @@
       });
     }
 
+    const SMART_OVERRIDES = {
+      11: {
+        badge: "ТОЛЬКО 50% (ВЕРХ)",
+        mode: "Частичный допис · экономия 0.5 стр.",
+        skip: "✂️ Нижнюю половину (начало «Линейные ДУ n-го порядка») НЕ пиши — она уже есть на твоём photo_26!",
+        text: `
+          <p><strong>IV. Уравнение Бернулли:</strong> <span class="formula">y' = a(x)y + b(x)yⁿ &nbsp; (7)</span></p>
+          <ul>
+            <li>При n = 0 — ЛНДУ 1-го пор.; при n = 1 — ЛОДУ 1-го пор.</li>
+            <li>При n ≠ 0, 1: делим на yⁿ (проверив y = 0 при n &gt; 0) и делаем замену <strong>z(x) = y¹⁻ⁿ(x)</strong>.</li>
+            <li>Сводится к линейному: <span class="formula">z' = (1 − n)a(x)z + (1 − n)b(x)</span></li>
+          </ul>
+        `,
+        action: "Перепиши только ВЕРХНЮЮ половину листа (до заголовка «Линейные ДУ n-го порядка»)."
+      },
+      18: {
+        badge: "ТОЛЬКО 40% (НИЗ)",
+        mode: "Частичный допис · экономия 0.6 стр.",
+        skip: "✂️ Верхнюю половину (выражение A и φ через x₀, v₀) НЕ пиши — она уже полностью есть вверху твоего photo_32!",
+        text: `
+          <p><strong>2. Свободные колебания с трением (μ ≠ 0):</strong></p>
+          <p>Уравнение: <strong>x'' + 2μx' + ω²x = 0</strong>. Характеристическое уравнение: λ² + 2μλ + ω² = 0.</p>
+          <p>Дискриминант D = 4(μ² − ω²), корни: <span class="formula">λ₁,₂ = −μ ± √(μ² − ω²)</span></p>
+        `,
+        action: "Перепиши только НИЖНЮЮ треть/половину листа (начиная с «2) Есть трение μ ≠ 0»)."
+      },
+      20: {
+        badge: "ОПЦИОНАЛЬНО (~20%)",
+        mode: "Можно пропустить · экономия ~0.9 стр.",
+        skip: "✂️ На твоём photo_32 уже есть ψ(t) = a·sin ω₁t, μ = 0 и оба вида частного решения x_ч.н.! Если краткая запись тебя устраивает — этот лист можно пропустить целиком.",
+        text: `
+          <p><strong>Если хочешь дописать только итоговые числа для коэффициентов (4 строчки):</strong></p>
+          <ul>
+            <li>При ω ≠ ω₁: p = 0, <strong>q = a / (ω² − ω₁²)</strong>.</li>
+            <li>При ω = ω₁ (резонанс): x<sub>ч.н.</sub> = t(p·cos ωt + q·sin ωt) — выкладки по нахождению x'<sub>ч.н.</sub> и x''<sub>ч.н.</sub>.</li>
+          </ul>
+        `,
+        action: "Можно не переписывать (либо взять только 2 формулы коэффициентов)."
+      },
+      24: {
+        badge: "ТОЛЬКО 15% (3 СТРОЧКИ)",
+        mode: "Частичный допис · экономия 0.85 стр.",
+        skip: "✂️ Верхние 85% листа (пример кратных СЗ) НЕ пиши — кратные СЗ уже есть в твоих лекциях (photo_8 и photo_3)!",
+        text: `
+          <p><strong>3) Собственные значения являются комплексными:</strong></p>
+          <p>Если среди корней характеристического уравнения есть пара комплексно-сопряжённых СЗ λ₁,₂ = α ± iβ, то соответствующие им собственные векторы h₁, h₂ также будут комплексно сопряжёнными: <span class="formula">h₂ = h̄₁</span></p>
+        `,
+        action: "Перепиши буквально 3–4 последние строчки в самом низу листа!"
+      },
+      26: {
+        badge: "ТОЛЬКО 20% (СЕРЕДИНА)",
+        mode: "Частичный допис · экономия 0.8 стр.",
+        skip: "✂️ Верх (комплексные корни y''+ay'+by=0) уже есть на твоём photo_27, а низ (определение неустойчивости) уже есть на твоём photo_7!",
+        text: `
+          <p><strong>Дописать только середину (4 строчки):</strong></p>
+          <p><span class="tag">Опр</span>Решение ỹ(x) называется <strong>экспоненциально устойчивым</strong>, если оно асимптотически устойчиво и удовлетворяет оценке: <span class="formula">||y(x) − ỹ(x)|| &lt; C·e<sup>−γx</sup> &nbsp; (C, γ &gt; 0)</span></p>
+        `,
+        action: "Перепиши только 1 абзац из середины листа про экспоненциальную устойчивость."
+      },
+      31: {
+        badge: "ТОЛЬКО 60% (ВЕРХ + НИЗ)",
+        mode: "Частичный допис · экономия 0.4 стр.",
+        skip: "✂️ Середину страницы (Теорема 2 об асимптотической устойчивости ЛОС) НЕ пиши — она уже полностью есть на твоём photo_6!",
+        text: `
+          <p><strong>1) Верх (концовка Т.1, 6 строк):</strong> Случай ||y₀|| ≥ δ₁: берём φ(x) = λ·y(x) с λ = δ₁/(2||y₀||) ⇒ ||φ(x₀)|| &lt; δ₁ ⇒ ||φ(x)|| &lt; 1 ⇒ ||y(x)|| &lt; 1/λ = M.</p>
+          <p><strong>2) Низ (новый раздел [Тест]):</strong> Заголовок «Спектральный критерий устойчивости ЛОС с пост. коэф.» и запись системы y' = Ay в развёрнутом виде y₁', ..., yₙ'.</p>
+        `,
+        action: "Перепиши только верх (концовку Т.1) и самый низ (заголовок критерия), пропустив Теорему 2 посередине."
+      },
+      39: {
+        badge: "ВСЕГО 5 СТРОК",
+        mode: "Короткий лист · ~20% страницы",
+        skip: "✂️ Остальные 80% этого листа у товарища просто пустые — писать почти нечего.",
+        text: `
+          <p><strong>Теорема:</strong> Фазовыми траекториями автономной системы могут быть только кривые 3 типов:</p>
+          <ol>
+            <li>Точка;</li>
+            <li>Замкнутые кривые без самопересечений (цикл);</li>
+            <li>Незамкнутые кривые без самопересечений.</li>
+          </ol>
+        `,
+        action: "Перепиши эти 5 строчек."
+      }
+    };
+
+    const SMART_STEPS = STEPS.filter(s => s.type === "write");
+    let smartIdx = 0;
+
+    function renderSmartStep(idx) {
+      smartIdx = idx;
+      const s = SMART_STEPS[idx];
+      const ov = SMART_OVERRIDES[s.id];
+      const path = imgPath(s);
+
+      document.getElementById("smart-filename").textContent = s.file;
+      document.getElementById("smart-source").textContent = s.srcLabel;
+      const img = document.getElementById("smart-img");
+      img.src = path;
+      img.onclick = () => openModal(path, `${s.id}. ${s.title} (${s.srcLabel})`);
+
+      document.getElementById("smart-foot-mode").textContent = ov ? ov.mode : "Полный лист (у тебя отсутствует)";
+      document.getElementById("smart-foot-save").textContent = s.block;
+      document.getElementById("smart-foot-open").href = path;
+
+      document.getElementById("smart-counter").textContent = `Лист ${idx + 1} из ${SMART_STEPS.length} (Шаг ${s.id} маршрута)`;
+      const badge = document.getElementById("smart-badge");
+      if (ov) {
+        badge.className = "step-kind kind-user";
+        badge.textContent = ov.badge;
+      } else {
+        badge.className = "step-kind kind-write";
+        badge.textContent = "ПИСАТЬ ЦЕЛИКОМ";
+      }
+
+      document.getElementById("smart-title").textContent = s.title;
+      const skipBox = document.getElementById("smart-skip-box");
+      if (ov && ov.skip) {
+        skipBox.textContent = ov.skip;
+        skipBox.classList.remove("hidden");
+      } else {
+        skipBox.classList.add("hidden");
+      }
+
+      document.getElementById("smart-content").innerHTML = ov ? ov.text : s.text;
+      document.getElementById("smart-action").textContent = ov ? ov.action : s.action;
+
+      document.getElementById("btn-smart-prev").disabled = idx === 0;
+      document.getElementById("btn-smart-next").disabled = idx === SMART_STEPS.length - 1;
+
+      const doneBtn = document.getElementById("btn-smart-done");
+      if (doneSet.has(s.id)) {
+        doneBtn.textContent = "Дописано ✓ (снять)";
+        doneBtn.classList.add("done-btn");
+      } else {
+        doneBtn.textContent = "Дописал ✓";
+        doneBtn.classList.remove("done-btn");
+      }
+
+      const grid = document.getElementById("smart-grid");
+      grid.innerHTML = "";
+      SMART_STEPS.forEach((item, i) => {
+        const isPartial = !!SMART_OVERRIDES[item.id];
+        const btn = document.createElement("button");
+        btn.className = (i === smartIdx ? "chosen " : "") + (doneSet.has(item.id) ? "is-done" : "");
+        btn.innerHTML = `<span class="num">${String(item.id).padStart(2, "0")}</span><span class="tag-dot ${isPartial ? "dot-user" : "dot-write"}"></span><span class="lbl">${item.title}</span>`;
+        btn.onclick = () => {
+          renderSmartStep(i);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        grid.appendChild(btn);
+      });
+    }
+
     function switchTab(tabName, jumpIdx = null) {
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      ["route", "missing"].forEach(t => {
+      ["route", "smart", "missing"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
-      if (tabName === "route" && jumpIdx !== null) renderStep(jumpIdx);
+      if (tabName === "route") {
+        if (jumpIdx !== null) renderStep(jumpIdx);
+        else renderStep(currentIdx);
+      }
+      if (tabName === "smart") renderSmartStep(smartIdx);
       if (tabName === "missing") renderMissingTab();
     }
 
@@ -1285,6 +1512,18 @@
     document.getElementById("btn-jump-next-undone").onclick = () => {
       const idx = STEPS.findIndex(s => !doneSet.has(s.id));
       renderStep(idx >= 0 ? idx : 0);
+    };
+    document.getElementById("btn-smart-prev").onclick = () => { if (smartIdx > 0) renderSmartStep(smartIdx - 1); };
+    document.getElementById("btn-smart-next").onclick = () => { if (smartIdx < SMART_STEPS.length - 1) renderSmartStep(smartIdx + 1); };
+    document.getElementById("btn-smart-done").onclick = () => {
+      const id = SMART_STEPS[smartIdx].id;
+      if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+      saveDone();
+      renderSmartStep(smartIdx);
+    };
+    document.getElementById("btn-smart-next-undone").onclick = () => {
+      const idx = SMART_STEPS.findIndex(s => !doneSet.has(s.id));
+      renderSmartStep(idx >= 0 ? idx : 0);
     };
     document.getElementById("btn-reset-progress").onclick = () => {
       if (confirm("Сбросить все отметки о готовности?")) {
