@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Диффуры · Конспект лекций (Сборка 46 шагов)</title>
+  <title>Диффуры · Конспект лекций (Маршрут и Дописать)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23067763'/%3E%3Cpath d='M9 26C12 14 16 10 18 18C20 26 24 22 27 10' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
     * { box-sizing: border-box; }
@@ -43,13 +43,12 @@
       transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.08s;
     }
     button:disabled { cursor: default; opacity: 0.45; }
-    :is(button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible) {
+    :is(button:focus-visible, input:focus-visible, a:focus-visible) {
       outline: 3px solid #6ec1b7;
       outline-offset: 2px;
     }
-    svg.lucide { stroke-width: 1.9; flex: none; width: 18px; height: 18px; }
 
-    .wrap { width: min(1180px, 92%); margin: auto; }
+    .wrap { width: min(1200px, 92%); margin: auto; }
 
     /* Header */
     header {
@@ -88,14 +87,13 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       height: 100%;
-      overflow-x: auto;
     }
     nav button {
       color: #526367;
       height: 100%;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       position: relative;
       white-space: nowrap;
     }
@@ -139,9 +137,9 @@
       font-size: 0.75rem;
       font-weight: 700;
     }
-    h1 { letter-spacing: -0.04em; font-size: 2.1rem; line-height: 1.12; }
-    h2 { letter-spacing: -0.03em; font-size: 1.45rem; line-height: 1.24; }
-    h3 { letter-spacing: -0.02em; font-size: 1.1rem; }
+    h1 { letter-spacing: -0.04em; font-size: 2.05rem; line-height: 1.12; }
+    h2 { letter-spacing: -0.03em; font-size: 1.42rem; line-height: 1.24; }
+    h3 { letter-spacing: -0.02em; font-size: 1.08rem; }
     .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .outline, .primary, .btn-link {
@@ -161,7 +159,6 @@
       transition: background 0.16s, border-color 0.16s, color 0.16s;
     }
     .outline:hover:not(:disabled), .btn-link:hover { background: #edf7f3; border-color: #94c8bb; color: var(--green-dark); }
-    .outline.active-filter { background: var(--pale); border-color: var(--green); color: var(--green-dark); font-weight: 650; }
     .primary { color: #fff; background: var(--green); border-color: transparent; }
     .primary:hover:not(:disabled) { background: var(--green-dark); }
     .primary.done-btn { background: #10b981; }
@@ -170,11 +167,11 @@
     /* Cards & Layout */
     .work {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1fr 1.18fr;
       gap: 22px;
       align-items: stretch;
     }
-    .box, details {
+    .box {
       border: 1px solid var(--edge);
       background: #fff;
       border-radius: 21px;
@@ -184,7 +181,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: 520px;
+      min-height: 540px;
     }
     .line {
       display: flex;
@@ -192,7 +189,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .canvas > .line, .canvasfoot { min-height: 58px; padding: 0 22px; }
+    .canvas > .line, .canvasfoot { min-height: 56px; padding: 0 22px; }
     .dots {
       background: radial-gradient(circle, #d2e0dc 1px, transparent 1.1px) 50% / 18px 18px, #fbfdfc;
       border-block: 1px solid #e8efeb;
@@ -200,12 +197,11 @@
       display: grid;
       place-items: center;
       padding: 14px;
-      min-height: 390px;
-      position: relative;
+      min-height: 410px;
     }
     .photo-preview {
       max-width: 100%;
-      max-height: 440px;
+      max-height: 470px;
       border-radius: 12px;
       border: 1px solid var(--edge);
       box-shadow: 0 6px 20px rgba(21, 46, 51, 0.08);
@@ -232,8 +228,8 @@
     .question {
       display: flex;
       flex-direction: column;
-      padding: 26px 28px;
-      min-height: 520px;
+      padding: 24px 26px;
+      min-height: 540px;
     }
     .counter { color: var(--green); font-size: 0.92rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .step-kind {
@@ -251,31 +247,65 @@
     .kind-user { background: var(--pale); color: var(--green-dark); border: 1px solid #b8e3d5; }
     .kind-mixed { background: var(--red-bg); color: var(--red); border: 1px solid #f5c2c2; }
 
-    .step-title { margin-top: 14px; font-size: 1.38rem; line-height: 1.25; }
-    .step-desc {
-      margin-top: 12px;
-      color: #2c454a;
-      line-height: 1.6;
-      font-size: 0.95rem;
-    }
-    .nb-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
+    .step-title { margin-top: 12px; font-size: 1.32rem; line-height: 1.26; }
+    
+    /* Structured readable lecture text */
+    .nb-sheet {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 15px;
       background: #fbfdfc;
       border: 1px solid var(--edge);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 0.96rem;
+      line-height: 1.62;
       color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
-    .nb-box strong { color: var(--green-dark); }
+    .nb-sheet p { margin: 0; }
+    .nb-sheet ul, .nb-sheet ol { margin: 2px 0 2px 20px; padding: 0; }
+    .nb-sheet li + li { margin-top: 4px; }
+    .nb-sheet .formula {
+      display: block;
+      background: #fff;
+      border: 1px solid #dce5e3;
+      border-radius: 9px;
+      padding: 7px 12px;
+      margin: 4px 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #054d3f;
+      font-weight: 600;
+    }
+    .nb-sheet .tag {
+      font-family: Inter, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-dark);
+      background: var(--pale);
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+    .nb-sheet .draw-note {
+      font-family: Inter, sans-serif;
+      font-size: 0.82rem;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #f7d9b0;
+    }
+
     .action-callout {
       margin-top: 14px;
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.87rem;
+      line-height: 1.48;
       font-weight: 500;
     }
     .action-callout.warn { background: var(--red-bg); color: #8c1d1d; border: 1px solid #f2c4c4; }
@@ -284,7 +314,7 @@
 
     .step-footer {
       margin-top: auto;
-      padding-top: 20px;
+      padding-top: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -296,7 +326,7 @@
     .steps-card { margin-top: 22px; padding: 22px 24px; }
     .steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 9px;
       margin-top: 14px;
     }
@@ -310,7 +340,6 @@
       font-size: 0.83rem;
       font-weight: 550;
       gap: 8px;
-      position: relative;
     }
     .steps-grid button .num {
       color: var(--muted);
@@ -339,75 +368,52 @@
       color: #054d3f;
       box-shadow: 0 0 0 2px rgba(6, 119, 99, 0.15);
     }
-    .steps-grid button.is-done {
-      background: #f3faf7;
-      border-color: #a9dbc9;
-    }
-    .steps-grid button.is-done::after {
-      content: "✓";
-      color: var(--green);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
+    .steps-grid button.is-done { background: #f3faf7; border-color: #a9dbc9; }
+    .steps-grid button.is-done::after { content: "✓"; color: var(--green); font-weight: 800; font-size: 0.85rem; }
 
-    /* Gallery cards for Tabs 2 & 3 */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 18px;
-    }
-    .page-card {
-      border: 1px solid var(--edge);
-      background: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 2px 6px rgba(25, 52, 42, 0.03);
-    }
-    .page-card.done-card { border-color: #8fd1ba; background: #f9fdfb; }
-    .page-card-thumb {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 11px;
-      border: 1px solid var(--edge);
-      background: #f8fbfa;
-      cursor: zoom-in;
-    }
-    .block-section { margin-bottom: 28px; }
+    /* Tab 2: Missing blocks (Photo + Full text side by side) */
+    .block-section { margin-bottom: 32px; }
     .block-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       padding-bottom: 10px;
       border-bottom: 1.5px solid var(--edge);
       flex-wrap: wrap;
       gap: 8px;
     }
-
-    /* Cheat sheet tables */
-    table.du-table {
+    .missing-list { display: flex; flex-direction: column; gap: 18px; }
+    .missing-item {
+      border: 1px solid var(--edge);
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      box-shadow: 0 2px 6px rgba(25, 52, 42, 0.03);
+      align-items: start;
+    }
+    .missing-item.done-card { border-color: #8fd1ba; background: #f9fdfb; }
+    .missing-photo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: radial-gradient(circle, #d2e0dc 1px, transparent 1.1px) 50% / 18px 18px, #fbfdfc;
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .missing-photo-wrap img {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-      margin-top: 12px;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      background: #fff;
     }
-    table.du-table th, table.du-table td {
-      border: 1px solid #d7e2df;
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
-    table.du-table th {
-      background: #f4f8f7;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .math { font-family: Georgia, "Times New Roman", serif; font-size: 0.98rem; }
+    .missing-body { display: flex; flex-direction: column; gap: 10px; }
 
     /* Modal Zoom */
     .modal {
@@ -453,7 +459,7 @@
 
     .hidden { display: none !important; }
     @media (max-width: 900px) {
-      .work { grid-template-columns: 1fr; }
+      .work, .missing-item { grid-template-columns: 1fr; }
       .canvas, .question { min-height: auto; }
       .top { height: auto; padding: 12px 0; flex-wrap: wrap; }
       nav { order: 3; width: 100%; border-top: 1px solid var(--edge); padding-top: 8px; }
@@ -475,10 +481,8 @@
       </div>
 
       <nav>
-        <button class="active" data-tab="route">Маршрут (46)</button>
-        <button data-tab="user">Твои листы (16)</button>
-        <button data-tab="missing">Дописать (30)</button>
-        <button data-tab="cheatsheet">Шпаргалка</button>
+        <button class="active" data-tab="route">Поэтапный маршрут (46)</button>
+        <button data-tab="missing">Только то, что дописать (30)</button>
       </nav>
 
       <div class="badge-seed" id="progress-badge">Готово 0 / 46</div>
@@ -487,16 +491,16 @@
 
   <main class="wrap">
 
-    <!-- ==================== TAB 1: ПОШАГОВЫЙ МАРШРУТ ==================== -->
+    <!-- ==================== TAB 1: ПОЭТАПНЫЙ МАРШРУТ (46) ==================== -->
     <section id="tab-route">
       <div class="pagehead">
         <div>
-          <div class="eyebrow">Сквозной порядок курса · От ОДУ до краевых задач</div>
-          <h1>Пошаговая сборка тетради</h1>
+          <div class="eyebrow">Все 46 страниц курса по порядку · Сверка с фото + печатный текст</div>
+          <h1>Поэтапная сборка тетради</h1>
         </div>
         <div class="tools">
           <button class="outline" id="btn-jump-next-undone">Следующий неготовый →</button>
-          <button class="outline" id="btn-reset-progress" title="Сбросить отметки">Сбросить</button>
+          <button class="outline" id="btn-reset-progress">Сбросить</button>
         </div>
       </div>
 
@@ -504,7 +508,7 @@
         <!-- Левая карточка: фото -->
         <div class="box canvas">
           <div class="line">
-            <strong id="canvas-filename" style="font-size:0.9rem; color:var(--ink);">Загрузка...</strong>
+            <strong id="canvas-filename" style="font-size:0.88rem; color:var(--ink);">Загрузка...</strong>
             <span class="quiet" id="canvas-source">...</span>
           </div>
           <div class="dots">
@@ -517,7 +521,7 @@
           </div>
         </div>
 
-        <!-- Правая карточка: описание шага -->
+        <!-- Правая карточка: подробный печатный текст -->
         <div class="box question">
           <div class="line">
             <span class="counter" id="step-counter">Шаг 1 из 46</span>
@@ -525,10 +529,9 @@
           </div>
 
           <h2 class="step-title" id="step-title">Тема</h2>
-          <p class="step-desc" id="step-desc">Описание</p>
 
-          <div class="nb-box" id="step-content">
-            Ключевые формулы и тезисы...
+          <div class="nb-sheet" id="step-content">
+            Загрузка текста...
           </div>
 
           <div class="action-callout info" id="step-action">
@@ -558,121 +561,18 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ТВОИ ЛИСТЫ (16) ==================== -->
-    <section id="tab-user" class="hidden">
-      <div class="pagehead">
-        <div>
-          <div class="eyebrow">Из Новой папки (6) · Отсеяны практики и ДМ</div>
-          <h1>Твои 16 страниц с лекциями по ДУ</h1>
-        </div>
-        <div class="tools">
-          <button class="outline active-filter" data-ufilter="all">Все (16)</button>
-          <button class="outline" data-ufilter="full">Целиком (10)</button>
-          <button class="outline" data-ufilter="mixed">Смешанные (6)</button>
-        </div>
-      </div>
-      <div class="cards-grid" id="user-cards"></div>
-    </section>
-
-    <!-- ==================== TAB 3: ЧТО ДОПИСАТЬ (30) ==================== -->
+    <!-- ==================== TAB 2: ТОЛЬКО ЧТО ДОПИСАТЬ (30) ==================== -->
     <section id="tab-missing" class="hidden">
       <div class="pagehead">
         <div>
-          <div class="eyebrow">Из Новой папки (7) · Конспект товарища</div>
-          <h1>30 недостающих страниц по блокам</h1>
+          <div class="eyebrow">Опираясь на то, что у тебя уже есть · Фото друга + готовый текст для переписывания</div>
+          <h1>Что нужно дописать (30 страниц)</h1>
         </div>
         <div class="tools">
           <span class="badge-seed" id="missing-counter">Дописано 0 / 30</span>
         </div>
       </div>
       <div id="missing-blocks"></div>
-    </section>
-
-    <!-- ==================== TAB 4: ШПАРГАЛКА ПО ТЕМАМ ==================== -->
-    <section id="tab-cheatsheet" class="hidden">
-      <div class="pagehead">
-        <div>
-          <div class="eyebrow">Быстрый конспект · Главное перед зачётом</div>
-          <h1>Шпаргалка по курсу ДУ</h1>
-        </div>
-      </div>
-
-      <div class="box" style="padding:26px 28px; margin-bottom:20px;">
-        <h2>1. Типы ДУ 1-го порядка</h2>
-        <table class="du-table">
-          <thead><tr><th>Тип ДУ</th><th>Вид уравнения</th><th>Как решать</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><strong>С разделяющимися</strong></td>
-              <td class="math">y' = f(x) · g(y)</td>
-              <td>Проверить корни <span class="math">g(y) = 0</span>, затем <span class="math">∫ dy/g(y) = ∫ f(x)dx + C</span>.</td>
-            </tr>
-            <tr>
-              <td><strong>Однородное</strong></td>
-              <td class="math">y' = g(y/x)</td>
-              <td>Замена <span class="math">z = y/x ⇒ y = zx, y' = z'x + z</span> → сводится к разделяющимся.</td>
-            </tr>
-            <tr>
-              <td><strong>Линейное (ЛДУ)</strong></td>
-              <td class="math">y' = a(x)y + b(x)</td>
-              <td>1) Решить ЛОДУ (<span class="math">b=0</span>), 2) метод Лагранжа: заменить <span class="math">C</span> на <span class="math">C(x)</span>.</td>
-            </tr>
-            <tr>
-              <td><strong>Бернулли</strong></td>
-              <td class="math">y' = a(x)y + b(x)yⁿ</td>
-              <td>Делим на <span class="math">yⁿ</span>, замена <span class="math">z = y¹⁻ⁿ</span> → сводится к ЛНДУ 1-го порядка.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="box" style="padding:26px 28px; margin-bottom:20px;">
-        <h2>2. Спектральный критерий устойчивости ЛОС (<span class="math">y' = Ay</span>)</h2>
-        <div class="nb-box">
-          <p><strong>• Асимптотическая устойчивость:</strong> Н. и Д., чтобы у всех собственных значений <span class="math">Re(λᵢ) &lt; 0</span>.</p>
-          <p><strong>• Устойчивость по Ляпунову:</strong> Н. и Д., чтобы <span class="math">Re(λᵢ) ≤ 0</span>, и для всех <span class="math">λᵢ</span> с <span class="math">Re(λᵢ) = 0</span> не было присоединённых векторов (кратность = числу СВ).</p>
-          <p><strong>• Неустойчивость:</strong> есть хотя бы одно <span class="math">Re(λᵢ) &gt; 0</span>, ИЛИ есть <span class="math">Re(λᵢ) = 0</span> с присоединённым вектором.</p>
-        </div>
-      </div>
-
-      <div class="box" style="padding:26px 28px;">
-        <h2>3. Классификация особых точек линейной системы на плоскости</h2>
-        <table class="du-table">
-          <thead><tr><th>Корни λ₁, λ₂</th><th>Тип точки</th><th>Устойчивость</th></tr></thead>
-          <tbody>
-            <tr>
-              <td class="math">λ₁ ≠ λ₂ ∈ ℝ, одного знака</td>
-              <td><strong>Узел</strong> (касание прямой с меньшим |λ|)</td>
-              <td>λ₁, λ₂ &lt; 0 — устойчивый; λ₁, λ₂ &gt; 0 — неуст.</td>
-            </tr>
-            <tr>
-              <td class="math">λ₁ ≠ λ₂ ∈ ℝ, разных знаков</td>
-              <td><strong>Седло</strong> (гиперболы)</td>
-              <td>Всегда <strong>неустойчиво</strong> (одно λ &gt; 0).</td>
-            </tr>
-            <tr>
-              <td class="math">λ₁ = λ₂ = λ (2 соб. вектора)</td>
-              <td><strong>Дикритический узел</strong> (лучи-прямые)</td>
-              <td>λ &lt; 0 — устойчивый; λ &gt; 0 — неуст.</td>
-            </tr>
-            <tr>
-              <td class="math">λ₁ = λ₂ = λ (1 соб. вектор)</td>
-              <td><strong>Вырожденный узел</strong></td>
-              <td>λ &lt; 0 — устойчивый; λ &gt; 0 — неуст.</td>
-            </tr>
-            <tr>
-              <td class="math">λ₁,₂ = ± iβ (α = 0)</td>
-              <td><strong>Центр</strong> (эллипсы / окружности)</td>
-              <td>Устойчив (не асимптотически).</td>
-            </tr>
-            <tr>
-              <td class="math">λ₁,₂ = α ± iβ (α ≠ 0)</td>
-              <td><strong>Фокус</strong> (логарифмические спирали)</td>
-              <td>α &lt; 0 — устойчивый; α &gt; 0 — неуст.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
     </section>
 
   </main>
@@ -688,62 +588,526 @@
 
   <script>
     const STEPS = [
-      { id: 1,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "01_[ДОПИСАТЬ]_7_photo_1_Основные_понятия_ОДУ.jpg", srcLabel: "Папка 7 · photo_1", title: "Основные понятия ОДУ (Лекция 1)", desc: "Начало тетради по ДУ: определения ОДУ, порядка, общего и особого (отдельного) решений.", content: "ОДУ n-го порядка: F(x, y, y', ..., y⁽ⁿ⁾) = 0. Общее решение y = φ(x, C₁,...,Cₙ) и два условия его полноты. Отдельные решения.", action: "Переписать всю страницу из папки 7 (photo_1)." },
-      { id: 2,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "02_[ДОПИСАТЬ]_7_photo_2_Частное_решение_геом_задача.jpg", srcLabel: "Папка 7 · photo_2", title: "Частное решение. Геометрическая задача", desc: "Определение частного решения и вывод ДУ для кривой-зеркала (параболы).", content: "Уравнение касательной Y = f'(x)(X - x) + y, условие AO = OM → y² + 2x(y/y') - y²/(y')² = 0.", action: "Переписать страницу из папки 7 (photo_2)." },
-      { id: 3,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "03_[ДОПИСАТЬ]_7_photo_3_Уравнение_мех_колебаний.jpg", srcLabel: "Папка 7 · photo_3", title: "Вывод уравнения механических колебаний", desc: "Окончание задачи о параболах + вывод уравнения колебаний из 2-го закона Ньютона.", content: "m·x'' = -kx - λx' + φ(t) ⇒ x'' + 2μx' + ω²x = ψ(t) (ДУ 2-го порядка).", action: "Переписать страницу из папки 7 (photo_3)." },
-      { id: 4,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "04_[ДОПИСАТЬ]_7_photo_4_ОДУ_1пор_поле_направлений.jpg", srcLabel: "Папка 7 · photo_4", title: "ОДУ 1-го порядка и поле направлений", desc: "Формы записи ДУ 1-го порядка, геометрическая интерпретация (поле направлений и интегральные кривые).", content: "y' = f(x, y), M(x,y)dx + N(x,y)dy = 0. Общий интеграл Φ(x, y, C) = 0. tg α = f(x, y).", action: "Переписать страницу из папки 7 (photo_4)." },
-      { id: 5,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "05_[ДОПИСАТЬ]_7_photo_5_Задача_Коши_Тх_сущ_и_ед.jpg", srcLabel: "Папка 7 · photo_5", title: "Задача Коши. Теорема Коши–Липшица–Пикара", desc: "Постановка начальной задачи Коши и формулировка условий теоремы существования и единственности.", content: "y' = f(x,y), y(x₀) = y₀. В области D: 1) непрерывность f(x,y), 2) условие Липшица |f(x,y) - f(x,z)| ≤ L|y - z|.", action: "Переписать страницу из папки 7 (photo_5)." },
-      { id: 6,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "06_[ДОПИСАТЬ]_7_photo_6_Тх_Коши_примеры.jpg", srcLabel: "Папка 7 · photo_6", title: "Окончание Тх Коши и примеры (единственность / неединственность)", desc: "Достаточное условие Липшица (|f'y| ≤ L), пример y'=x²+y² и пример неединственности y'=3y²/³.", content: "h = min{a; b/M}. Пример нарушения Липшица: y' = 3y²/³, y(0)=0.", action: "Переписать страницу из папки 7 (photo_6)." },
-      { id: 7,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "07_[ДОПИСАТЬ]_7_photo_7_Неединственность_и_Разд_перем.jpg", srcLabel: "Папка 7 · photo_7", title: "Типы ДУ 1-го порядка: С разделяющимися переменными", desc: "Окончание примера неединственности и разбор ДУ вида y' = f(x)·g(y).", content: "Случаи g(y) = 0 (корни y = ξ) и g(y) ≠ 0: ∫ dy/g(y) = ∫ f(x)dx + C.", action: "Переписать страницу из папки 7 (photo_7)." },
-      { id: 8,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "08_[ДОПИСАТЬ]_7_photo_8_Однородные_ДУ_1пор.jpg", srcLabel: "Папка 7 · photo_8", title: "Однородные ДУ 1-го порядка", desc: "Определение однородной функции f(kx, ky) = f(x, y) и сведение к ДУ с разделяющимися переменными.", content: "y' = g(y/x). Замена z(x) = y(x)/x ⇒ y' = z'x + z ⇒ ∫ dz/(g(z)-z) = ln|Cx|.", action: "Переписать страницу из папки 7 (photo_8)." },
-      { id: 9,  type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "09_[ДОПИСАТЬ]_7_photo_9_ЛОДУ_1пор.jpg", srcLabel: "Папка 7 · photo_9", title: "Линейные ОДУ 1-го порядка (ЛОДУ)", desc: "Общий вид ЛДУ 1-го порядка y' = a(x)y + b(x) и формула общего решения ЛОДУ.", content: "y' = a(x)y ⇒ y(x) = C · exp(∫ a(ξ)dξ).", action: "Переписать страницу из папки 7 (photo_9)." },
-      { id: 10, type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "10_[ДОПИСАТЬ]_7_photo_10_ЛНДУ_1пор_Лагранж.jpg", srcLabel: "Папка 7 · photo_10", title: "ЛНДУ 1-го порядка методом Лагранжа", desc: "Метод вариации постоянной C → C(x), структура y_о.н. = y_о.о. + y_ч.н.", content: "y(x) = C(x)·exp(∫ a(ξ)dξ). Пометка [Тест!] в конспекте товарища.", action: "Переписать страницу из папки 7 (photo_10)." },
-      { id: 11, type: "write", mixed: false, block: "Начало курса (ОДУ 1-го порядка)", file: "11_[ДОПИСАТЬ]_7_photo_11_Бернулли.jpg", srcLabel: "Папка 7 · photo_11 (верх)", title: "Уравнение Бернулли", desc: "Решение уравнения y' = a(x)y + b(x)yⁿ при n = 0, n = 1 и n ≠ 0, 1.", content: "Замена z(x) = y¹⁻ⁿ(x) ⇒ z' = (1-n)a(x)z + (1-n)b(x). (Нижнюю часть про ЛДУ n-го пор. переписывать не надо — она у тебя есть!).", action: "Переписать только ВЕРХНЮЮ половину до темы «Линейные ДУ n-го порядка»." },
+      {
+        id: 1, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "01_[ДОПИСАТЬ]_7_photo_1_Основные_понятия_ОДУ.jpg", srcLabel: "Папка 7 · photo_1",
+        title: "Обыкновенные дифференциальные уравнения (ОДУ). Основные понятия",
+        text: `
+          <p><span class="tag">Опр</span><strong>ОДУ n-го порядка</strong> — это уравнение вида: <span class="formula">F(x, y, y', y'', ..., y⁽ⁿ⁾) = 0 &nbsp; (1)</span> где x — независимая переменная, y(x) — неизвестная функция, n — старший порядок производной.</p>
+          <p><strong>Примеры:</strong> y' = f(x); &nbsp; y'' + y = sin x; &nbsp; 2x dx + 3y² dy = 0.</p>
+          <p><span class="tag">Опр</span><strong>Решением ДУ (1)</strong> на интервале (α, β) называется функция y = φ(x), имеющая на (α, β) производные до n-го порядка и обращающая (1) в тождество при подстановке.</p>
+          <p><span class="tag">Опр</span><strong>Общим решением ДУ (1)</strong> называется семейство функций <span class="formula">y = φ(x, C₁, C₂, ..., Cₙ) &nbsp; (2)</span> удовлетворяющее двум условиям полноты: 1) является решением (1) при любых допустимых значениях констант Cᵢ; 2) для любых начальных условий (НУ) можно подобрать единственные значения констант C₁,...,Cₙ.</p>
+          <p><strong>Особые (отдельные) решения</strong> — решения, которые не получаются из общего решения (2) ни при каких значениях Cᵢ (их обязательно указывают в ответе).</p>
+        `,
+        action: "Переписать полностью в начало тетради (у тебя этой лекции нет)."
+      },
+      {
+        id: 2, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "02_[ДОПИСАТЬ]_7_photo_2_Частное_решение_геом_задача.jpg", srcLabel: "Папка 7 · photo_2",
+        title: "Частное решение. Задачи, приводящие к ДУ: 1) Геометрическая задача",
+        text: `
+          <p><span class="tag">Опр</span><strong>Частное решение</strong> — решение, полученное из общего при фиксированных значениях констант Cᵢ. Пример: y' = 2x ⇒ общее: y = x² + C; частное: y = x² + 1.</p>
+          <p><strong>I. Геометрическая задача (кривая-зеркало):</strong> найти кривую y = f(x), отражающую параллельный оси Ox пучок лучей в начало координат O(0,0).</p>
+          <p>Уравнение касательной в точке M(x, y): <span class="formula">Y = y'(X − x) + y</span></p>
+          <p>Точка пересечения касательной с осью Ox (Y=0): A(x − y/y', 0). Из равенства углов падения и отражения ΔAOM равнобедренный ⇒ AO = OM:</p>
+          <p><span class="formula">|x − y/y'| = √(x² + y²) ⇒ y² + 2x·(y/y') − y²/(y')² = 0</span></p>
+        `,
+        action: "Переписать страницу. С фото срисуй чертёж луча, касательной и треугольника AOM."
+      },
+      {
+        id: 3, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "03_[ДОПИСАТЬ]_7_photo_3_Уравнение_мех_колебаний.jpg", srcLabel: "Папка 7 · photo_3",
+        title: "Окончание геом. задачи. II. Уравнения механических колебаний",
+        text: `
+          <p>Умножаем на (y')²: <strong>y(y')² + 2xy' − y = 0</strong>. Общее решение — семейство парабол: <span class="formula">y² = a(x + a/4), &nbsp; a &lt; 0</span></p>
+          <p><strong>II. Уравнение механических колебаний:</strong> груз массы m на пружине. Силы: упругости F₁ = −kx, трения F₂ = −λx', вынуждающая F₃ = φ(t).</p>
+          <p>По 2-му закону Ньютона: m·x'' = −kx − λx' + φ(t). Обозначим: λ/m = 2μ ≥ 0, k/m = ω² &gt; 0, φ(t)/m = ψ(t).</p>
+          <p>Итоговое уравнение (ДУ 2-го порядка): <span class="formula">x'' + 2μx' + ω²x = ψ(t)</span></p>
+        `,
+        action: "Переписать страницу. С фото можно срисовать схему груза на пружине."
+      },
+      {
+        id: 4, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "04_[ДОПИСАТЬ]_7_photo_4_ОДУ_1пор_поле_направлений.jpg", srcLabel: "Папка 7 · photo_4",
+        title: "ОДУ 1-го порядка. Поле направлений и интегральные кривые",
+        text: `
+          <p><strong>Формы записи ОДУ 1-го порядка:</strong> 1) F(x, y, y') = 0; 2) разрешённая относительно производной: <strong>y' = f(x, y)</strong>; 3) в дифференциалах: M(x,y)dx + N(x,y)dy = 0.</p>
+          <p><strong>Общее решение:</strong> y = φ(x, C). <strong>Общий интеграл:</strong> Φ(x, y, C) = 0.</p>
+          <p><span class="tag">Геом</span>В каждой точке (x, y) области Γ задаётся угловой коэффициент касательной <strong>tg α = f(x, y)</strong> — это задаёт <strong>поле направлений</strong>.</p>
+          <p><span class="tag">Опр</span><strong>Интегральная кривая</strong> — график решения y = φ(x). В каждой точке касательная к ней имеет наклон tg β = φ'(x).</p>
+        `,
+        action: "Переписать страницу. С фото срисуй рисунок поля направлений с чёрточками и интегральной кривой."
+      },
+      {
+        id: 5, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "05_[ДОПИСАТЬ]_7_photo_5_Задача_Коши_Тх_сущ_и_ед.jpg", srcLabel: "Папка 7 · photo_5",
+        title: "Задача Коши. Теорема Коши–Липшица–Пикара",
+        text: `
+          <p>Так как φ(x) — решение, то tg α = tg β ⇒ α = β (интегральная кривая касается поля направлений).</p>
+          <p><span class="tag">Задача Коши</span>Найти решение уравнения <strong>y' = f(x, y)</strong>, удовлетворяющее начальному условию <strong>y(x₀) = y₀</strong>.</p>
+          <p><span class="tag">Th</span><strong>Теорема существования и единственности (Коши–Липшица–Пикара):</strong> Пусть в замкнутом прямоугольнике D = {|x − x₀| ≤ a, |y − y₀| ≤ b}:</p>
+          <ol>
+            <li>функция f(x, y) непрерывна в D (следовательно, ограничена: |f(x, y)| ≤ M);</li>
+            <li>выполнено <strong>условие Липшица</strong> по переменной y (∃ L &gt; 0): <span class="formula">|f(x, y) − f(x, z)| ≤ L · |y − z| &nbsp; (3)</span></li>
+          </ol>
+        `,
+        action: "Переписать страницу. С фото срисуй прямоугольник D вокруг точки (x₀, y₀)."
+      },
+      {
+        id: 6, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "06_[ДОПИСАТЬ]_7_photo_6_Тх_Коши_примеры.jpg", srcLabel: "Папка 7 · photo_6",
+        title: "Окончание Th Коши–Липшица–Пикара и примеры",
+        text: `
+          <p><strong>Заключение теоремы:</strong> Тогда существует и единственно (∃!) решение y = φ(x), определённое и непрерывное на отрезке |x − x₀| ≤ h, где <span class="formula">h = min{a; b/M}</span></p>
+          <p><strong>Замечание (достаточное условие Липшица):</strong> если в D существует непрерывная частная производная f'<sub>y</sub>(x, y) (тогда |f'<sub>y</sub>| ≤ L), то условие Липшица выполнено.</p>
+          <p><strong>Пример 1:</strong> y' = x² + y², y(0) = 0 — f и f'<sub>y</sub> = 2y непрерывны ⇒ решение единственно.</p>
+          <p><strong>Пример 2 (неединственность):</strong> y' = 3y²/³, y(0) = 0. Здесь f'<sub>y</sub> = 2/∛y не ограничена при y → 0. Проверяем условие Липшица: |3y²/³ − 3z²/³| ≤ L|y − z|.</p>
+        `,
+        action: "Переписать страницу целиком."
+      },
+      {
+        id: 7, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "07_[ДОПИСАТЬ]_7_photo_7_Неединственность_и_Разд_перем.jpg", srcLabel: "Папка 7 · photo_7",
+        title: "Пример неединственности (финал) + I. ДУ с разделяющимися переменными",
+        text: `
+          <p>При z = 0, y &gt; 0 получаем 3y²/³ ≤ Ly ⇒ y ≥ (3/L)³ = 1/L* — противоречие при 0 &lt; y &lt; 1/L*. Задача Коши имеет &gt;1 решения (y ≡ 0 и y = x³).</p>
+          <p><strong>Типы ДУ 1-го порядка. I. ДУ с разделяющимися переменными:</strong> <span class="formula">y' = f(x) · g(y)</span></p>
+          <ul>
+            <li>Случай 1: <strong>g(y) = 0</strong> ⇒ находим корни y = ξ (проверяем, являются ли они решениями).</li>
+            <li>Случай 2: <strong>g(y) ≠ 0</strong> ⇒ делим на g(y) и интегрируем: <span class="formula">∫ dy / g(y) = ∫ f(x) dx + C</span></li>
+          </ul>
+          <p>Общий интеграл записывается совокупностью [ ∫ dy/g(y) = ∫ f(x)dx + C; y = ξ ].</p>
+        `,
+        action: "Переписать страницу целиком."
+      },
+      {
+        id: 8, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "08_[ДОПИСАТЬ]_7_photo_8_Однородные_ДУ_1пор.jpg", srcLabel: "Папка 7 · photo_8",
+        title: "II. Однородные ДУ 1-го порядка",
+        text: `
+          <p><span class="tag">Опр</span>Функция f(x, y) называется <strong>однородной нулевой степени</strong>, если f(kx, ky) = f(x, y) при k &gt; 0 (пример: ln(y/x + 1)).</p>
+          <p>Уравнение <strong>y' = f(x, y) = g(y/x)</strong> называется однородным.</p>
+          <p><strong>Алгоритм решения:</strong> замена <strong>z(x) = y(x)/x</strong> ⇒ y = z·x ⇒ <strong>y' = z'x + z</strong>. Подставляем:</p>
+          <p><span class="formula">z'x + z = g(z) ⇒ z' = (g(z) − z) / x</span></p>
+          <p>Это ДУ с разделяющимися переменными: при g(z) − z = 0 имеем z = ξ; при g(z) − z ≠ 0: <strong>∫ dz / (g(z) − z) = ln|Cx|</strong>.</p>
+        `,
+        action: "Переписать страницу целиком."
+      },
+      {
+        id: 9, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "09_[ДОПИСАТЬ]_7_photo_9_ЛОДУ_1пор.jpg", srcLabel: "Папка 7 · photo_9",
+        title: "III. Линейные ДУ 1-го порядка (ЛОДУ 1-го порядка)",
+        text: `
+          <p>Окончание однородных ДУ: обратная замена z = y/x в общем интеграле.</p>
+          <p><span class="tag">Опр</span><strong>Линейное ДУ 1-го порядка:</strong> <span class="formula">y' = a(x)y + b(x) &nbsp; (1)</span> где a(x), b(x) непрерывны на (α, β). При b(x) ≡ 0 — <strong>ЛОДУ</strong> (2): y' = a(x)y; при b(x) ≢ 0 — <strong>ЛНДУ</strong> (3).</p>
+          <p><strong>Решение ЛОДУ (2):</strong> разделяем переменные (y = 0 входит при C = 0):</p>
+          <p><span class="formula">y(x) = C · e^(∫<sub>x₀</sub><sup>x</sup> a(ξ)dξ) &nbsp; (4)</span></p>
+        `,
+        action: "Переписать страницу целиком."
+      },
+      {
+        id: 10, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "10_[ДОПИСАТЬ]_7_photo_10_ЛНДУ_1пор_Лагранж.jpg", srcLabel: "Папка 7 · photo_10",
+        title: "Общее решение ЛНДУ 1-го порядка методом Лагранжа",
+        text: `
+          <p><strong>Метод Лагранжа (вариации произвольной постоянной):</strong> заменяем C в формуле (4) на функцию C(x): <span class="formula">y(x) = C(x) · e^(∫<sub>x₀</sub><sup>x</sup> a(ξ)dξ) &nbsp; (5)</span></p>
+          <p>Дифференцируем и подставляем в (3): C'(x)·e^(∫ a) = b(x) ⇒ <strong>C'(x) = b(x)·e^(−∫ a)</strong>.</p>
+          <p>Интегрируя, получаем формулу (6) с пометкой <strong>[Тест!]</strong>:</p>
+          <p><span class="formula">y(x) = C₀·e^(∫<sub>x₀</sub><sup>x</sup> a(ξ)dξ) + ∫<sub>x₀</sub><sup>x</sup> b(s)·e^(∫<sub>s</sub><sup>x</sup> a(ξ)dξ) ds = y<sub>о.о.</sub> + y<sub>ч.н.</sub></span></p>
+        `,
+        action: "Переписать страницу целиком (обрати внимание на пометку Тест!)."
+      },
+      {
+        id: 11, type: "write", mixed: false, block: "Блок 1. Начало курса: ОДУ, Коши, ДУ 1-го порядка (стр. 1–11)",
+        file: "11_[ДОПИСАТЬ]_7_photo_11_Бернулли.jpg", srcLabel: "Папка 7 · photo_11 (верх)",
+        title: "IV. Уравнение Бернулли",
+        text: `
+          <p><strong>Уравнение Бернулли:</strong> <span class="formula">y' = a(x)y + b(x)yⁿ &nbsp; (7)</span></p>
+          <ul>
+            <li>При n = 0 — ЛНДУ 1-го порядка; при n = 1 — ЛОДУ 1-го порядка.</li>
+            <li>При n ≠ 0, 1: делим на yⁿ (проверив y = 0 при n &gt; 0) и делаем замену <strong>z(x) = y¹⁻ⁿ(x)</strong>.</li>
+            <li>Так как z' = (1 − n)y⁻ⁿ·y', уравнение сводится к линейному: <span class="formula">z' = (1 − n)a(x)z + (1 − n)b(x)</span></li>
+          </ul>
+        `,
+        action: "Переписать только ВЕРХНЮЮ половину до заголовка «Линейные ДУ n-го порядка» (дальше уже идут твои листы!)."
+      },
 
-      { id: 12, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)", file: "12_[ТВОЁ]_photo_26_(низ_лев+прав)_ЛОДУ_n_пор_и_Вронский.jpg", srcLabel: "Твоя папка 6 · photo_26", title: "ЛОДУ n-го порядка, линейная зависимость и Вронский", desc: "Твой разворот: постановка задачи Коши для ЛДУ n-го порядка, свойства 1–3 решений ЛОДУ, ЛЗ/ЛНЗ, начало Вронского.", content: "y⁽ⁿ⁾ + a₁(x)y⁽ⁿ⁻¹⁾ + ... + aₙ(x)y = 0. Определитель Вронского W(x).", action: "СМЕШАННЫЙ ЛИСТ: На левой странице сверху ДМ (кванторы) — загнуть/отрезать. Оставить низ левой + всю правую страницу." },
-      { id: 13, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)", file: "13_[ТВОЁ]_photo_29_Т4_Вронский_Т5_Общ_реш_Лагранж.jpg", srcLabel: "Твоя папка 6 · photo_29", title: "Теоремы о Вронскиане (Т.4) и общем решении ЛОДУ (Т.5)", desc: "Полные доказательства Т.4 и Т.5, переход к ЛНДУ n-го порядка и начало метода Лагранжа.", content: "W(x) ≡ 0 ⇔ ЛЗ. ФСР: y_о.о. = C₁y₁ + ... + Cₙyₙ. y_о.н. = y_о.о. + y_ч.н.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_29)." },
-      { id: 14, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)", file: "14_[ТВОЁ]_photo_10_ЛНДУ_Лагранж_и_ЛОДУ_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_10", title: "Метод Лагранжа + ЛОДУ с пост. коэф. (случай D > 0)", desc: "Окончание ЛНДУ (метод Лагранжа) и начало темы «ЛОДУ 2-го порядка с постоянными коэффициентами».", content: "λ² + aλ + b = 0, случай D > 0, пример y'' - 5y' + 4y = 0.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_10)." },
-      { id: 15, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)", file: "15_[ТВОЁ]_photo_27_ЛОДУ_кратные_и_комплексные.jpg", srcLabel: "Твоя папка 6 · photo_27", title: "ЛОДУ с пост. коэф.: случаи D = 0 и D < 0", desc: "Кратные корни (y₂ = x·e^(λx)), комплексно-сопряжённые корни (формула Эйлера), обобщение на n-й порядок.", content: "y_о.о. = e^(αx)(C₁cos βx + C₂sin βx). Переход к n-му порядку.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_27)." },
-      { id: 16, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)", file: "16_[ТВОЁ]_photo_28_(верх_стр)_ЛОДУ_n_пор_и_ЛНДУ_МНК.jpg", srcLabel: "Твоя папка 6 · photo_28", title: "ЛОДУ n-го порядка + ЛНДУ со спец. правой частью (МНК)", desc: "Метод неопределённых коэффициентов для правой части вида квазиполинома.", content: "y_ч.н. = xˢ·e^(αx)(P(x)cos βx + Q(x)sin βx).", action: "СМЕШАННЫЙ ЛИСТ: Отрезать/вклеить только ВЕРХНЮЮ (левую) страницу. Снизу — ДМ (свойства O, Θ, Ω)." },
+      // === ТВОИ ЛИСТЫ (Блок: ЛДУ n-го порядка) ===
+      {
+        id: 12, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)",
+        file: "12_[ТВОЁ]_photo_26_(низ_лев+прав)_ЛОДУ_n_пор_и_Вронский.jpg", srcLabel: "Твоя папка 6 · photo_26",
+        title: "ЛОДУ n-го порядка, линейная зависимость и Вронский",
+        text: `
+          <p>У тебя здесь уже записаны: постановка задачи Коши для ЛДУ n-го порядка, определение ЛОДУ y⁽ⁿ⁾ + a₁(x)y⁽ⁿ⁻¹⁾ + ... + aₙ(x)y = 0, три свойства решений ЛОДУ (y≡0, сумма, умножение на k), определения ЛЗ/ЛНЗ функций и начало определителя Вронского W(x).</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: На левой странице сверху ДМ (кванторы) — загнуть/отрезать. Оставить низ левой + всю правую страницу."
+      },
+      {
+        id: 13, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
+        file: "13_[ТВОЁ]_photo_29_Т4_Вронский_Т5_Общ_реш_Лагранж.jpg", srcLabel: "Твоя папка 6 · photo_29",
+        title: "Т.4 (о Вронскиане) и Т.5 (общее решение ЛОДУ), ЛНДУ",
+        text: `
+          <p>У тебя полностью записаны доказательства Т.4 (W(x) ≡ 0 ⇔ ЛЗ) и Т.5 (общее решение ЛОДУ y<sub>о.о.</sub> = C₁y₁ + ... + Cₙyₙ через ФСР и Крамера), а также свойства решений ЛНДУ и постановка метода Лагранжа.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_29)."
+      },
+      {
+        id: 14, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
+        file: "14_[ТВОЁ]_photo_10_ЛНДУ_Лагранж_и_ЛОДУ_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_10",
+        title: "Метод Лагранжа + ЛОДУ 2-го пор. с пост. коэф. (D > 0)",
+        text: `
+          <p>Окончание темы ЛНДУ (метод вариации постоянных) + начало «ЛОДУ 2-го порядка с постоянными коэффициентами» (характеристическое уравнение λ² + aλ + b = 0, случай D &gt; 0, пример y'' − 5y' + 4y = 0).</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_10)."
+      },
+      {
+        id: 15, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
+        file: "15_[ТВОЁ]_photo_27_ЛОДУ_кратные_и_комплексные.jpg", srcLabel: "Твоя папка 6 · photo_27",
+        title: "ЛОДУ с пост. коэф.: случаи D = 0 и D < 0",
+        text: `
+          <p>Случай 2 (D = 0, кратный корень, проверка y₂ = x·e^(λx)), Случай 3 (D &lt; 0, формула Эйлера и переход к вещественным решениям e^(αx)(C₁cos βx + C₂sin βx)), начало обобщения на ЛОДУ n-го порядка.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_27)."
+      },
+      {
+        id: 16, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)",
+        file: "16_[ТВОЁ]_photo_28_(верх_стр)_ЛОДУ_n_пор_и_ЛНДУ_МНК.jpg", srcLabel: "Твоя папка 6 · photo_28",
+        title: "ЛОДУ n-го порядка + ЛНДУ со спец. правой частью (МНК)",
+        text: `
+          <p>Правило составления ФСР для ЛОДУ n-го порядка и вид частного решения для квазиполинома y<sub>ч.н.</sub> = xˢ·e^(αx)(P(x)cos βx + Q(x)sin βx).</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать и вклеить только ВЕРХНЮЮ (левую) страницу. Снизу — ДМ (свойства O, Θ, Ω)."
+      },
 
-      { id: 17, type: "user", mixed: true, block: "Колебания и Системы ДУ", file: "17_[ТВОЁ]_photo_9_(низ_правой)_Колебания_начало.jpg", srcLabel: "Твоя папка 6 · photo_9", title: "Механические колебания (начало: свободные без трения)", desc: "Уравнение колебаний, случай γ = 0 (без трения), амплитуда A, начальная фаза φ и график синусоиды.", content: "x'' + ω²x = 0 ⇒ x_о.о.(t) = A·sin(ωt + φ).", action: "СМЕШАННЫЙ ЛИСТ: Вырезать только НИЖНЮЮ ПОЛОВИНУ нижней страницы (под красной пометкой «ДУ»). Сверху — ДМ." },
-      { id: 18, type: "write", mixed: false, block: "Колебания и Системы ДУ", file: "18_[ДОПИСАТЬ]_7_photo_28_Колебания_с_трением_начало.jpg", srcLabel: "Папка 7 · photo_28", title: "Колебания: A, φ через НУ + свободные колебания с трением", desc: "Выражение A и φ через x₀, v₀ и начало подслучая 2 (трение μ ≠ 0).", content: "λ² + 2μλ + ω² = 0, λ₁,₂ = -μ ± √(μ² - ω²).", action: "Переписать страницу из папки 7 (photo_28). (Выражение A и φ есть у тебя вверху photo_32, так что можно взять только про трение!)." },
-      { id: 19, type: "write", mixed: false, block: "Колебания и Системы ДУ", file: "19_[ДОПИСАТЬ]_7_photo_29_Колебания_с_трением_3_режима.jpg", srcLabel: "Папка 7 · photo_29", title: "Три режима свободных колебаний с трением", desc: "Апериодические режимы (D = 0, D > 0) и затухающие колебания (D < 0) с графиками.", content: "x_о.о.(t) = e^(-μt) Ã·sin(ω̃t + φ̃) → 0.", action: "Переписать страницу и графики из папки 7 (photo_29)." },
-      { id: 20, type: "write", mixed: false, block: "Колебания и Системы ДУ", file: "20_[ДОПИСАТЬ]_7_photo_30_Вынужденные_колебания_начало.jpg", srcLabel: "Папка 7 · photo_30", title: "Вынужденные колебания (без трения): ω ≠ ω₁ и ω = ω₁", desc: "Постановка задачи x'' + ω²x = a·sin(ω₁t), поиск x_ч.н. методом неопределённых коэффициентов.", content: "1) ω ≠ ω₁ (s=0); 2) ω = ω₁ (s=1, резонанс).", action: "Переписать страницу из папки 7 (photo_30)." },
-      { id: 21, type: "user", mixed: false, block: "Колебания и Системы ДУ", file: "21_[ТВОЁ]_photo_32_Резонанс_Системы_ДУ_Сведение.jpg", srcLabel: "Твоя папка 6 · photo_32", title: "Резонанс + Системы ДУ + Сведение ЛНДУ к ЛНС", desc: "Вынужденные колебания, нормальная форма системы ДУ, задача Коши, линейные системы и сведение ЛНДУ к ЛНС.", content: "y' = A(x)y + F(x). Замена y₁=y, y₂=y', ..., yₙ=y⁽ⁿ⁻¹⁾.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_32)." },
-      { id: 22, type: "user", mixed: false, block: "Колебания и Системы ДУ", file: "22_[ТВОЁ]_photo_31_ФСР_ЛОС_Эйлер_простые_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_31", title: "ФСР ЛОС, метод Эйлера, теорема о простых вещ. СЗ", desc: "Вронскиан ЛОС, подстановка y = h·e^(λx), лемма Ah = λh и доказательство теоремы о простых вещественных СЗ.", content: "y_о.о.(x) = C₁h₁e^(λ₁x) + ... + Cₙhₙe^(λₙx).", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_31)." },
-      { id: 23, type: "user", mixed: true, block: "Колебания и Системы ДУ", file: "23_[ТВОЁ]_photo_8_(верх_стр)_ЛОС_кратные_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_8", title: "ЛОС с постоянными коэффициентами: кратные СЗ", desc: "Случай кратного собственного значения λ кратности k, присоединённые векторы h₁, h₂...", content: "Слагаемые вида C₁h₁e^(λx) + C₂(h₁x + h₂)e^(λx) + ...", action: "СМЕШАННЫЙ ЛИСТ: Отрезать/вклеить только ВЕРХНЮЮ страницу. Снизу — ДМ (асимптотика)." },
-      { id: 24, type: "write", mixed: false, block: "Колебания и Системы ДУ", file: "24_[ДОПИСАТЬ]_7_photo_38_ЛОС_комплексные_СЗ_начало.jpg", srcLabel: "Папка 7 · photo_38 (низ)", title: "ЛОС с комплексно-сопряжёнными СЗ (теория)", desc: "Начало пункта 3: комплексно-сопряжённые СЗ λ₁,₂ и комплексно-сопряжённые СВ.", content: "Если λ₁, λ₂ сопряжены, то их СВ h₁, h₂ также комплексно сопряжены.", action: "Переписать НИЖНЮЮ часть страницы из папки 7 (photo_38) — от заголовка «3) С/З являются комплексными»." },
-      { id: 25, type: "write", mixed: false, block: "Колебания и Системы ДУ", file: "25_[ДОПИСАТЬ]_7_photo_39_ЛОС_комплексные_СЗ_пример.jpg", srcLabel: "Папка 7 · photo_39", title: "ЛОС с комплексными СЗ (пример решения)", desc: "Полный разбор системы x'=-7x+y, y'=-2x-5y с λ = -6 ± i.", content: "h₁ = (1-i, 2)ᵀ, h₂ = (1+i, 2)ᵀ.", action: "Переписать страницу из папки 7 (photo_39)." },
+      // === КОЛЕБАНИЯ И СИСТЕМЫ ===
+      {
+        id: 17, type: "user", mixed: true, block: "Блок 2. Колебания и Системы ДУ",
+        file: "17_[ТВОЁ]_photo_9_(низ_правой)_Колебания_начало.jpg", srcLabel: "Твоя папка 6 · photo_9",
+        title: "Механические колебания (начало: свободные без трения)",
+        text: `
+          <p>Уравнение x'' + 2γx' + ω²x = f(t), случай свободных незатухающих колебаний (γ = 0, f(t) ≡ 0): x<sub>о.о.</sub>(t) = A·sin(ωt + φ) и график синусоиды.</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Вырезать только НИЖНЮЮ ПОЛОВИНУ нижней страницы (под красной пометкой «ДУ»). Остальное — ДМ."
+      },
+      {
+        id: 18, type: "write", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
+        file: "18_[ДОПИСАТЬ]_7_photo_28_Колебания_с_трением_начало.jpg", srcLabel: "Папка 7 · photo_28",
+        title: "Свободные колебания с трением (μ ≠ 0) — начало",
+        text: `
+          <p><span class="tag">Подсказка</span>Выражение A и φ через x₀, v₀ у тебя уже есть вверху photo_32, поэтому с этой страницы перепиши только <strong>Подслучай 2 (есть трение, μ ≠ 0)</strong>:</p>
+          <p>Уравнение: <strong>x'' + 2μx' + ω²x = 0</strong>. Характеристическое уравнение: λ² + 2μλ + ω² = 0.</p>
+          <p>Дискриминант D = 4(μ² − ω²), корни: <span class="formula">λ₁,₂ = −μ ± √(μ² − ω²)</span></p>
+        `,
+        action: "Переписать нижнюю половину (про трение μ ≠ 0) из папки 7 (photo_28)."
+      },
+      {
+        id: 19, type: "write", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
+        file: "19_[ДОПИСАТЬ]_7_photo_29_Колебания_с_трением_3_режима.jpg", srcLabel: "Папка 7 · photo_29",
+        title: "Три режима свободных колебаний с трением",
+        text: `
+          <ul>
+            <li><strong>2.1) D = 0 (μ = ω):</strong> кратный корень λ = −μ ⇒ <strong>x<sub>о.о.</sub>(t) = (C₁ + C₂t)e<sup>−μt</sup> → 0</strong> (апериодическое движение).</li>
+            <li><strong>2.2) D &gt; 0 (μ &gt; ω):</strong> два вещ. отриц. корня λ₁, λ₂ &lt; 0 ⇒ <strong>x<sub>о.о.</sub>(t) = C₁e<sup>λ₁t</sup> + C₂e<sup>λ₂t</sup> → 0</strong> (апериодическое движение).</li>
+            <li><strong>2.3) D &lt; 0 (μ &lt; ω):</strong> комплексные корни λ₁,₂ = −μ ± iω̃ (где ω̃ = √(ω² − μ²)) ⇒ <span class="formula">x<sub>о.о.</sub>(t) = e<sup>−μt</sup>·Ã·sin(ω̃t + φ̃) → 0</span> (затухающие колебания).</li>
+          </ul>
+          <div class="draw-note">📊 Срисуй с фото 3 графика: два апериодических затухания и график затухающих колебаний внутри экспоненциальных огибающих.</div>
+        `,
+        action: "Переписать все 3 случая и срисовать графики из папки 7 (photo_29)."
+      },
+      {
+        id: 20, type: "write", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
+        file: "20_[ДОПИСАТЬ]_7_photo_30_Вынужденные_колебания_начало.jpg", srcLabel: "Папка 7 · photo_30",
+        title: "II. Вынужденные колебания без трения (начало)",
+        text: `
+          <p>Уравнение: <strong>x'' + ω²x = a·sin(ω₁t)</strong> (μ = 0, правая часть — квазиполином с α = 0, β = ω₁, m = 0).</p>
+          <p>Общее решение однородного: x<sub>о.о.</sub>(t) = A·sin(ωt + φ). Ищем x<sub>ч.н.</sub>(t):</p>
+          <ul>
+            <li><strong>1) ω ≠ ω₁ (s = 0):</strong> x<sub>ч.н.</sub> = p·cos(ω₁t) + q·sin(ω₁t). Подстановка даёт p = 0, <strong>q = a / (ω² − ω₁²)</strong>.</li>
+            <li><strong>2) ω = ω₁ (s = 1, резонанс):</strong> x<sub>ч.н.</sub> = t(p·cos(ωt) + q·sin(ωt)). Находим x'<sub>ч.н.</sub> и x''<sub>ч.н.</sub> для подстановки в исходное уравнение.</li>
+          </ul>
+        `,
+        action: "Переписать страницу из папки 7 (photo_30) — продолжение уже есть в начале твоего photo_32."
+      },
+      {
+        id: 21, type: "user", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
+        file: "21_[ТВОЁ]_photo_32_Резонанс_Системы_ДУ_Сведение.jpg", srcLabel: "Твоя папка 6 · photo_32",
+        title: "Резонанс + Системы ДУ + Сведение ЛНДУ к ЛНС",
+        text: `
+          <p>У тебя тут: A, φ через НУ, вынужденные колебания и резонанс, нормальная форма системы ДУ, задача Коши, линейные системы y' = A(x)y + F(x) и пример сведения ДУ n-го порядка к системе.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_32)."
+      },
+      {
+        id: 22, type: "user", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
+        file: "22_[ТВОЁ]_photo_31_ФСР_ЛОС_Эйлер_простые_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_31",
+        title: "ФСР ЛОС, метод Эйлера, теорема о простых вещ. СЗ",
+        text: `
+          <p>Сведение ДУ 3-го порядка к системе, определения ФСР и вронскиана ЛОС, метод Эйлера (y = h·e^(λx) ⇒ Ah = λh), лемма и теорема об общем решении ЛОС с простыми вещественными СЗ с доказательством.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_31)."
+      },
+      {
+        id: 23, type: "user", mixed: true, block: "Блок 2. Колебания и Системы ДУ",
+        file: "23_[ТВОЁ]_photo_8_(верх_стр)_ЛОС_кратные_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_8",
+        title: "ЛОС с пост. коэф.: случай кратных СЗ",
+        text: `
+          <p>Разбор кратного собственного значения λ кратности k, присоединённые векторы h₁, h₂... и вид слагаемых C₁h₁e^(λx) + C₂(h₁x + h₂)e^(λx) + ...</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать и вклеить только ВЕРХНЮЮ страницу. Снизу — ДМ (асимптотика)."
+      },
+      {
+        id: 24, type: "write", mixed: false, block: "Блок 3. ЛОС с комплексными СЗ (стр. 24–25)",
+        file: "24_[ДОПИСАТЬ]_7_photo_38_ЛОС_комплексные_СЗ_начало.jpg", srcLabel: "Папка 7 · photo_38 (низ)",
+        title: "ЛОС с комплексно-сопряжёнными СЗ (теория)",
+        text: `
+          <p><span class="tag">Пункт 3</span><strong>3) Собственные значения являются комплексными:</strong></p>
+          <p>Если среди корней характеристического уравнения есть пара комплексно-сопряжённых СЗ λ₁,₂ = α ± iβ, то соответствующие им собственные векторы h₁, h₂ также будут комплексно сопряжёнными: <span class="formula">h₂ = h̄₁</span></p>
+        `,
+        action: "Переписать только НИЖНЮЮ часть (пункт 3 «С/З являются комплексными») из папки 7 (photo_38)."
+      },
+      {
+        id: 25, type: "write", mixed: false, block: "Блок 3. ЛОС с комплексными СЗ (стр. 24–25)",
+        file: "25_[ДОПИСАТЬ]_7_photo_39_ЛОС_комплексные_СЗ_пример.jpg", srcLabel: "Папка 7 · photo_39",
+        title: "Пример решения ЛОС с комплексными СЗ",
+        text: `
+          <p><strong>Пример:</strong> система x' = −7x + y, &nbsp; y' = −2x − 5y.</p>
+          <p>Характеристическое уравнение: det(A − λE) = (−7−λ)(−5−λ) + 2 = λ² + 12λ + 37 = 0 ⇒ <strong>λ₁,₂ = −6 ± i</strong>.</p>
+          <p>Для λ₁ = −6 + i находим собственный вектор из (−1 − i)v₁ + v₂ = 0: пусть v₁ = 1 − i, тогда v₂ = 2 ⇒ <strong>h₁ = (1 − i, 2)ᵀ</strong>.</p>
+          <p><strong>Замечание:</strong> второй вектор сопряжён к первому: <strong>h₂ = h̄₁ = (1 + i, 2)ᵀ</strong>.</p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_39)."
+      },
 
-      { id: 26, type: "write", mixed: false, block: "Теория устойчивости", file: "26_[ДОПИСАТЬ]_7_photo_40_Экспоненциальная_устойчивость.jpg", srcLabel: "Папка 7 · photo_40", title: "Экспоненциальная устойчивость и неустойчивость", desc: "Завершение темы комплексных корней для ДУ 2-го порядка + определение экспоненциальной устойчивости.", content: "|y(x) - ỹ(x)| < C·e^(-γx). Определение неустойчивого решения.", action: "Переписать страницу из папки 7 (photo_40)." },
-      { id: 27, type: "user", mixed: true, block: "Теория устойчивости", file: "27_[ТВОЁ]_photo_7_(низ_стр)_Виды_устойчивости.jpg", srcLabel: "Твоя папка 6 · photo_7", title: "Устойчивость по Ляпунову и виды устойчивости", desc: "Трубка (ε, δ), асимптотическая устойчивость, почти асимптотическая устойчивость, неустойчивость.", content: "График трубки ε и δ на полуоси [x₀, +∞).", action: "СМЕШАННЫЙ ЛИСТ: Отрезать/вклеить только НИЖНЮЮ страницу. Сверху — практика по ДУ." },
-      { id: 28, type: "user", mixed: false, block: "Теория устойчивости", file: "28_[ТВОЁ]_photo_5_Устойчивость_Ляпунова_ЛОС_ЛНС_Сл1.jpg", srcLabel: "Твоя папка 6 · photo_5", title: "Устойчивость линейных систем (сведение ЛНС к ЛОС, Сл. 1)", desc: "Определение устойчивости по Ляпунову в векторной норме, теорема об устойчивости ЛНС через нулевое решение ЛОС, Следствие 1.", content: "z(x) = y(x) - ỹ(x) — решение ЛОС.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_5)." },
-      { id: 29, type: "user", mixed: false, block: "Теория устойчивости", file: "29_[ТВОЁ]_photo_6_Сл2_Т2_уст_и_ЛОС_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_6", title: "Следствие 2, Теорема 2 + ЛОС с пост. коэф.", desc: "Следствие 2 (не зависит от f(x)), Теорема 2 (асимпт. уст. ⇔ y(x) → 0), системы с постоянными коэффициентами.", content: "Для асимпт. уст. ЛОС НиД, чтобы каждое решение стремилось к 0 при x → ∞.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_6)." },
-      { id: 30, type: "write", mixed: false, block: "Теория устойчивости", file: "30_[ДОПИСАТЬ]_7_photo_44_Т1_ограниченность_ЛОС.jpg", srcLabel: "Папка 7 · photo_44", title: "Теорема 1 (критерий устойчивости ЛОС через ограниченность)", desc: "Формулировка и начало доказательства Т.1: ЛОС устойчива ⇔ все её решения ограничены на [x₀, +∞).", content: "Случай ||y₀|| < δ₁ ⇒ ||y(x)|| < 1.", action: "Переписать страницу из папки 7 (photo_44)." },
-      { id: 31, type: "write", mixed: false, block: "Теория устойчивости", file: "31_[ДОПИСАТЬ]_7_photo_45_Т1_концовка_и_Спектр_критерий.jpg", srcLabel: "Папка 7 · photo_45", title: "Концовка Т.1 + начало Спектрального критерия", desc: "Доказательство случая ||y₀|| ≥ δ₁ и начало раздела «Спектральный критерий устойчивости ЛОС».", content: "Пометка [Тест] в конспекте товарища.", action: "Переписать страницу из папки 7 (photo_45)." },
-      { id: 32, type: "write", mixed: false, block: "Теория устойчивости", file: "32_[ДОПИСАТЬ]_7_photo_46_Спектр_критерий_формулировка.jpg", srcLabel: "Папка 7 · photo_46", title: "Спектральный критерий устойчивости (формулировка + простые СЗ)", desc: "Условия через Re(λᵢ) < 0, ≤ 0, > 0 и разбор простых вещественных СЗ.", content: "Асимпт. уст. ⇔ все Re(λᵢ) < 0.", action: "Переписать страницу из папки 7 (photo_46)." },
-      { id: 33, type: "write", mixed: false, block: "Теория устойчивости", file: "33_[ДОПИСАТЬ]_7_photo_47_Спектр_критерий_примеры.jpg", srcLabel: "Папка 7 · photo_47", title: "Обоснование для кратных СЗ + 2 примера на критерий", desc: "Разбор случая присоединённых векторов при Re(λ)=0 и два тестовых примера (включая x'=-10¹²⁰x...).", content: "Пример 1 [тест]: асимпт. уст.; Пример 2: Re(λ)=1/2 > 0 ⇒ неуст.", action: "Переписать страницу из папки 7 (photo_47)." },
-      { id: 34, type: "user", mixed: true, block: "Теория устойчивости", file: "34_[ТВОЁ]_photo_3_(верх_стр)_Кратн_СЗ_и_1е_приближение.jpg", srcLabel: "Твоя папка 6 · photo_3", title: "Кратные СЗ + начало «Устойчивости по 1-му приближению»", desc: "Продолжение кратных СЗ и начало темы устойчивости нелинейных систем (обрывается на фразе «Устойчивость не учитывает...»).", content: "C_k h^k e^(λx). Заголовок: Устойчивость по первому приближению.", action: "СМЕШАННЫЙ ЛИСТ: Отрезать/вклеить только ВЕРХНЮЮ страницу. Снизу — ДМ (алгоритм Дейкстры)." },
-      { id: 35, type: "write", mixed: false, block: "Теория устойчивости", file: "35_[ДОПИСАТЬ]_7_photo_49_Линеаризация_матрица_Якоби.jpg", srcLabel: "Папка 7 · photo_49", title: "Линеаризация автономной системы (матрица Якоби)", desc: "Разложение в ряд Тейлора в окрестности (0,0) и вывод матрицы Якоби A = (∂f/∂y)(0).", content: "A = [f'x f'y ; g'x g'y] в точке (0, 0).", action: "Переписать страницу из папки 7 (photo_49)." },
-      { id: 36, type: "write", mixed: false, block: "Теория устойчивости", file: "36_[ДОПИСАТЬ]_7_photo_50_Тх_Ляпунова_и_Автономные_сист.jpg", srcLabel: "Папка 7 · photo_50", title: "Теоремы Ляпунова по 1-му прибл. + Автономные системы", desc: "Две теоремы Ляпунова (выучить!) и начало темы «Автономные системы» (фазовая плоскость, траектория).", content: "Все Re(λ) < 0 ⇒ асимпт. уст.; ∃ Re(λ) > 0 ⇒ неуст.", action: "Переписать страницу из папки 7 (photo_50)." },
+      // === УСТОЙЧИВОСТЬ ===
+      {
+        id: 26, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "26_[ДОПИСАТЬ]_7_photo_40_Экспоненциальная_устойчивость.jpg", srcLabel: "Папка 7 · photo_40",
+        title: "Комплексные корни для ДУ 2-го пор. + Экспоненциальная устойчивость",
+        text: `
+          <p>Для y'' + ay' + by = 0 при λ₁,₂ = α ± iβ: y<sub>о.о.</sub> = C₁e^(αx)cos βx + C₂e^(αx)sin βx.</p>
+          <p><span class="tag">Опр</span><strong>Экспоненциально устойчивое решение:</strong> решение ỹ(x), которое асимптотически устойчиво и удовлетворяет оценке <span class="formula">||y(x) − ỹ(x)|| &lt; C·e<sup>−γx</sup> &nbsp; (C, γ &gt; 0)</span></p>
+          <p><span class="tag">Опр</span><strong>Неустойчивое решение:</strong> решение ỹ(x) не является устойчивым по Ляпунову, т.е. ∃ ε &gt; 0 ∀ δ &gt; 0 ∃ ξ (||ξ − ξ̃|| &lt; δ) такое, что решение y(x) либо не определено на [x₀, +∞), либо ∃ x* ≥ x₀: ||y(x*) − ỹ(x*)|| ≥ ε.</p>
+        `,
+        action: "Переписать страницу из папки 7 (photo_40)."
+      },
+      {
+        id: 27, type: "user", mixed: true, block: "Теория устойчивости (твои листы)",
+        file: "27_[ТВОЁ]_photo_7_(низ_стр)_Виды_устойчивости.jpg", srcLabel: "Твоя папка 6 · photo_7",
+        title: "Устойчивость по Ляпунову и виды устойчивости",
+        text: `
+          <p>График с (ε, δ)-трубкой, асимптотическая устойчивость, почти асимптотическая устойчивость, неустойчивость.</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать и вклеить только НИЖНЮЮ страницу. Сверху — практика по ДУ."
+      },
+      {
+        id: 28, type: "user", mixed: false, block: "Теория устойчивости (твои листы)",
+        file: "28_[ТВОЁ]_photo_5_Устойчивость_Ляпунова_ЛОС_ЛНС_Сл1.jpg", srcLabel: "Твоя папка 6 · photo_5",
+        title: "Устойчивость систем ДУ (сведение ЛНС к ЛОС, Следствие 1)",
+        text: `
+          <p>Строгое определение устойчивости по Ляпунову для систем y' = f(x, y), сведение ЛНС к нулевому решению ЛОС через z(x) = y(x) − ỹ(x), теорема об эквивалентности и Следствие 1.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_5)."
+      },
+      {
+        id: 29, type: "user", mixed: false, block: "Теория устойчивости (твои листы)",
+        file: "29_[ТВОЁ]_photo_6_Сл2_Т2_уст_и_ЛОС_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_6",
+        title: "Следствие 2, Теорема 2 + ЛОС с пост. коэф.",
+        text: `
+          <p>Следствие 2 (устойчивость ЛНС не зависит от правой части f(x)), Теорема 2 (асимпт. уст. ЛОС ⇔ каждое решение стремится к 0 при x → ∞) и введение в ЛОС с пост. коэф.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_6)."
+      },
+      {
+        id: 30, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "30_[ДОПИСАТЬ]_7_photo_44_Т1_ограниченность_ЛОС.jpg", srcLabel: "Папка 7 · photo_44",
+        title: "Теорема 1 (критерий устойчивости ЛОС через ограниченность)",
+        text: `
+          <p><span class="tag">Тн 1</span>Для того чтобы ЛОС y' = A(x)y была устойчива, необходимо и достаточно, чтобы <strong>все решения ЛОС были ограничены на [x₀, +∞)</strong>.</p>
+          <p><strong>Доказательство (необходимость):</strong> Пусть ỹ(x) ≡ 0 устойчиво. Возьмём ε = 1, найдётся δ₁ = δ(1) &gt; 0. Для произвольного решения y(x) с НУ y(x₀) = y₀:</p>
+          <p>1) Если ||y₀|| &lt; δ₁, то по определению ||y(x)|| &lt; 1 при x ≥ x₀ (M = 1).</p>
+        `,
+        action: "Переписать страницу из папки 7 (photo_44)."
+      },
+      {
+        id: 31, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "31_[ДОПИСАТЬ]_7_photo_45_Т1_концовка_и_Спектр_критерий.jpg", srcLabel: "Папка 7 · photo_45",
+        title: "Концовка Т.1 + начало Спектрального критерия устойчивости",
+        text: `
+          <p>2) Если ||y₀|| ≥ δ₁: рассмотрим φ(x) = λ·y(x), где λ = δ₁ / (2||y₀||). Так как φ(x) — решение ЛОС и ||φ(x₀)|| = δ₁/2 &lt; δ₁, то ||φ(x)|| &lt; 1 ⇒ <strong>||y(x)|| &lt; 1/λ = M</strong>.</p>
+          <p>(Теорема 2 у тебя уже есть на photo_6!). Далее новый раздел <strong>[Тест]</strong>: <strong>«Спектральный критерий устойчивости ЛОС с пост. коэф.»</strong> для системы y' = Ay.</p>
+        `,
+        action: "Переписать доказательство 2-го случая Т.1 и заголовок Спектрального критерия из папки 7 (photo_45)."
+      },
+      {
+        id: 32, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "32_[ДОПИСАТЬ]_7_photo_46_Спектр_критерий_формулировка.jpg", srcLabel: "Папка 7 · photo_46",
+        title: "Спектральный критерий устойчивости (формулировка и обоснование)",
+        text: `
+          <p><span class="tag">Критерий</span>Для ЛОС y' = Ay (λ₁,...,λₙ — СЗ матрицы A):</p>
+          <ul>
+            <li><strong>Устойчива по Ляпунову</strong> ⇔ все <strong>Re(λᵢ) ≤ 0</strong>, и для каждого λᵢ с Re(λᵢ) = 0 нет присоединённых векторов.</li>
+            <li><strong>Асимптотически устойчива</strong> ⇔ все <strong>Re(λᵢ) &lt; 0</strong>.</li>
+            <li><strong>Неустойчива</strong> ⇔ ∃ λᵢ : <strong>Re(λᵢ) &gt; 0</strong> ИЛИ ∃ λᵢ с Re(λᵢ) = 0, у которого есть присоединённый вектор.</li>
+          </ul>
+          <p><strong>Обоснование (простое вещ. СЗ λ):</strong> слагаемое Cᵢh·e^(λx) при λ &lt; 0 стремится к 0, при λ = 0 — ограничено, при λ &gt; 0 стремится к ∞.</p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_46)."
+      },
+      {
+        id: 33, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "33_[ДОПИСАТЬ]_7_photo_47_Спектр_критерий_примеры.jpg", srcLabel: "Папка 7 · photo_47",
+        title: "Обоснование (кратные СЗ) + 2 примера на критерий",
+        text: `
+          <p>Для кратного λ кратности k: если число СВ = k, то слагаемые (C₁h₁ + ... + Cₖhₖ)e^(λx) при λ = 0 ограничены. Если число СВ &lt; k, появляются полиномы P<sub>k−1</sub>(x)·e^(λx), которые при λ = 0 стремятся к ∞ (неуст.).</p>
+          <p><strong>Пример 1 [тест]:</strong> x' = −10¹²⁰x + 10⁻¹¹⁵y, &nbsp; y' = −e^π y. Матрица треугольная ⇒ λ₁ = −10¹²⁰ &lt; 0, λ₂ = −e^π &lt; 0 ⇒ <strong>асимптотически устойчива</strong>.</p>
+          <p><strong>Пример 2:</strong> x' = −2x + 4y, &nbsp; y' = −5x + 3y ⇒ λ² − λ + 14 = 0 ⇒ λ₁,₂ = 1/2 ± i√55/2. Так как Re(λ) = 1/2 &gt; 0 ⇒ <strong>неустойчива</strong>.</p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_47)."
+      },
+      {
+        id: 34, type: "user", mixed: true, block: "Теория устойчивости (твои листы)",
+        file: "34_[ТВОЁ]_photo_3_(верх_стр)_Кратн_СЗ_и_1е_приближение.jpg", srcLabel: "Твоя папка 6 · photo_3",
+        title: "Кратные СЗ + начало «Устойчивости по 1-му приближению»",
+        text: `
+          <p>Формулы для кратных СЗ и начало темы «Устойчивость по первому приближению» (обрывается на фразе «Устойчивость не учитывает...»).</p>
+        `,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать и вклеить только ВЕРХНЮЮ страницу. Снизу — ДМ (алгоритм Дейкстры)."
+      },
+      {
+        id: 35, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "35_[ДОПИСАТЬ]_7_photo_49_Линеаризация_матрица_Якоби.jpg", srcLabel: "Папка 7 · photo_49",
+        title: "Линеаризация автономной системы (матрица Якоби)",
+        text: `
+          <p>Рассмотрим нелинейную автономную систему: x' = f(x, y), &nbsp; y' = g(x, y), где f(0,0) = g(0,0) = 0.</p>
+          <p>Разлагаем правые части в ряд Тейлора в окрестности (0, 0), отбрасывая члены высшего порядка малости. Получаем линейную систему с <strong>матрицей Якоби</strong>:</p>
+          <p><span class="formula">A = [ ∂f/∂x &nbsp; ∂f/∂y ; &nbsp; ∂g/∂x &nbsp; ∂g/∂y ]|<sub>(0,0)</sub> &nbsp;&nbsp; (в общем виде: A = (∂f/∂y)(0))</span></p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_49)."
+      },
+      {
+        id: 36, type: "write", mixed: false, block: "Блок 4. Теория устойчивости (стр. 26, 30–33, 35–36)",
+        file: "36_[ДОПИСАТЬ]_7_photo_50_Тх_Ляпунова_и_Автономные_сист.jpg", srcLabel: "Папка 7 · photo_50",
+        title: "Теоремы Ляпунова по 1-му прибл. + Автономные системы",
+        text: `
+          <p><span class="tag">Тн 1 [Выучить!]</span><strong>Теорема Ляпунова об устойчивости по 1-му приближению:</strong> Если все СЗ матрицы Якоби A имеют отрицательные действительные части (<strong>Re(λᵢ) &lt; 0</strong>), то нулевое решение нелинейной системы <strong>асимптотически устойчиво</strong>.</p>
+          <p><span class="tag">Тн 2</span><strong>Теорема о неустойчивости:</strong> Если хотя бы одно СЗ матрицы A имеет <strong>Re(λᵢ) &gt; 0</strong>, то нулевое решение <strong>неустойчиво</strong>.</p>
+          <p><strong>Раздел «Автономные системы»:</strong> система x' = f(x, y), y' = g(x, y) (4). Определения: <strong>фазовая плоскость xOy</strong>, фазовые переменные, вектор фазовой скорости (x', y'), <strong>фазовая траектория</strong> (x(t), y(t)).</p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_50)."
+      },
 
-      { id: 37, type: "write", mixed: false, block: "Автономные системы и Особые точки", file: "37_[ДОПИСАТЬ]_7_photo_51_Лемма_о_непересечении.jpg", srcLabel: "Папка 7 · photo_51", title: "Свойства фазовых траекторий: Лемма о непересечении", desc: "Формулировка и начало доказательства леммы о том, что две фазовые траектории либо не пересекаются, либо совпадают.", content: "Сдвиг решения (x(t+α), y(t+α)) также является решением.", action: "Переписать страницу из папки 7 (photo_51)." },
-      { id: 38, type: "write", mixed: false, block: "Автономные системы и Особые точки", file: "38_[ДОПИСАТЬ]_7_photo_52_Следствие_о_циклах.jpg", srcLabel: "Папка 7 · photo_52", title: "Окончание леммы и Следствие о циклах", desc: "Если траектория имеет самопересечение, то решение периодическое, а траектория — замкнутая кривая (цикл).", content: "x(t + ω) = x(t), y(t + ω) = y(t).", action: "Переписать страницу из папки 7 (photo_52)." },
-      { id: 39, type: "write", mixed: false, block: "Автономные системы и Особые точки", file: "39_[ДОПИСАТЬ]_7_photo_53_Типы_фазовых_траекторий.jpg", srcLabel: "Папка 7 · photo_53", title: "Типы фазовых траекторий автономной системы", desc: "Короткий список из 3 пунктов: 1) точка, 2) замкнутые кривые без самопересечений, 3) незамкнутые кривые.", content: "Страница заполнена на четверть — переписать займёт 1 минуту.", action: "Переписать 5 строчек из папки 7 (photo_53)." },
-      { id: 40, type: "user", mixed: false, block: "Автономные системы и Особые точки", file: "40_[ТВОЁ]_photo_24_Особые_точки_автономных_систем.jpg", srcLabel: "Твоя папка 6 · photo_24", title: "Особые точки автономных систем и жорданова форма", desc: "Определение особой точки f(x*,y*)=0, g(x*,y*)=0, классификация линейных систем через матрицу A и переход T.", content: "При det A ≠ 0 единственная особая точка (0, 0).", action: "ЦЕЛИКОМ: Вырвать и вклеить страницу (photo_24, заполнена одна сторона)." },
-      { id: 41, type: "user", mixed: false, block: "Автономные системы и Особые точки", file: "41_[ТВОЁ]_photo_23_Фазовые_портреты_узел_седло.jpg", srcLabel: "Твоя папка 6 · photo_23", title: "Фазовые портреты: Узел и Седло", desc: "Поворот осей, случай I (λ₁ ≠ λ₂ ∈ ℝ): узел (устойчивый/неустойчивый) и седло.", content: "ỹ = C|x̃|^(λ₂/λ₁). Графики узла и седла.", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_23)." },
-      { id: 42, type: "user", mixed: false, block: "Автономные системы и Особые точки", file: "42_[ТВОЁ]_photo_12_Дикритический_вырожденный_узел_центр.jpg", srcLabel: "Твоя папка 6 · photo_12", title: "Дикритический, вырожденный узлы и Центр", desc: "Кратные корни (2 СВ — дикритический, 1 СВ — вырожденный узел) + комплексные корни при α = 0 (центр).", content: "x̃² + ỹ² = C² ⇒ эллипсы (центр).", action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_12)." },
-      { id: 43, type: "write", mixed: false, block: "Автономные системы, Фокус и Краевые задачи", file: "43_[ДОПИСАТЬ]_7_photo_59_Фокус_и_Пример1_портрета.jpg", srcLabel: "Папка 7 · photo_59", title: "Особая точка «Фокус» + Пример 1 фазового портрета", desc: "Существенно комплексные СЗ (α ≠ 0 — логарифмические спирали) и разбор системы x'=2x, y'=x+y.", content: "α < 0 — уст. фокус, α > 0 — неуст. фокус.", action: "Переписать страницу и рисунки спиралей из папки 7 (photo_59)." },
-      { id: 44, type: "write", mixed: false, block: "Автономные системы, Фокус и Краевые задачи", file: "44_[ДОПИСАТЬ]_7_photo_60_Пример2_фокус_и_Краевые_задачи.jpg", srcLabel: "Папка 7 · photo_60", title: "Пример 2 (фокус) + Начало темы «Краевые задачи»", desc: "Портрет узла и фокуса, постановка краевой задачи y(a)=A, y(b)=B в сравнении с задачей Коши.", content: "Упомянута функция Грина.", action: "Переписать страницу из папки 7 (photo_60)." },
-      { id: 45, type: "write", mixed: false, block: "Автономные системы, Фокус и Краевые задачи", file: "45_[ДОПИСАТЬ]_7_photo_61_Краевые_задачи_примеры_1_2.jpg", srcLabel: "Папка 7 · photo_61", title: "Краевые задачи: Примеры 1 и 2", desc: "Пример 1: y''=2, y(0)=0, y(1)=0 (единственное решение). Пример 2: y''+y=1, y(0)=0, y(π)=0 (нет решений).", content: "В примере 2 система несовместна ⇒ решений нет.", action: "Переписать страницу из папки 7 (photo_61)." },
-      { id: 46, type: "write", mixed: false, block: "Автономные системы, Фокус и Краевые задачи", file: "46_[ДОПИСАТЬ]_7_photo_62_Краевая_задача_пример_3.jpg", srcLabel: "Папка 7 · photo_62", title: "Краевая задача: Пример 3 (бесконечно много решений)", desc: "Финал курса: y''+y=1, y(0)=1, y(π)=1 ⇒ C₁=0, C₂ — любое ⇒ бесчисленное множество решений.", content: "y(x) = C₂·sin(x) + 1.", action: "Переписать страницу из папки 7 (photo_62)." }
+      // === АВТОНОМНЫЕ СИСТЕМЫ И ОСОБЫЕ ТОЧКИ ===
+      {
+        id: 37, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "37_[ДОПИСАТЬ]_7_photo_51_Лемма_о_непересечении.jpg", srcLabel: "Папка 7 · photo_51",
+        title: "Лемма о непересечении фазовых траекторий",
+        text: `
+          <p><span class="tag">Лемма</span>Две фазовые траектории автономной системы либо <strong>не пересекаются</strong>, либо <strong>совпадают</strong>.</p>
+          <p><strong>Доказательство:</strong> 1) Если (x(t), y(t)) — решение, то сдвинутая функция (x(t+α), y(t+α)) тоже решение. 2) Допустим пересечение в точке (x*, y*) при t₁ и t₂. Случай 1: t₁ = t₂ ⇒ решения совпадают по Тх сущ. и единственности.</p>
+        `,
+        action: "Переписать страницу из папки 7 (photo_51)."
+      },
+      {
+        id: 38, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "38_[ДОПИСАТЬ]_7_photo_52_Следствие_о_циклах.jpg", srcLabel: "Папка 7 · photo_52",
+        title: "Окончание леммы и Следствие о циклах",
+        text: `
+          <p>Случай 2: t₁ ≠ t₂ ⇒ применяем сдвиг на α = t₂ − t₁, тогда оба решения в t₁ проходят через (x*, y*) и совпадают на всей траектории.</p>
+          <p><span class="tag">Следствие</span>Если фазовая траектория имеет точку самопересечения, то решение <strong>периодическое</strong> (x(t+ω) = x(t), y(t+ω) = y(t), ω &gt; 0). Фазовая траектория периодического решения — замкнутая кривая (<strong>цикл</strong>).</p>
+          <div class="draw-note">📊 Срисуй с фото рисунок замкнутой петли (цикла).</div>
+        `,
+        action: "Переписать страницу из папки 7 (photo_52)."
+      },
+      {
+        id: 39, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "39_[ДОПИСАТЬ]_7_photo_53_Типы_фазовых_траекторий.jpg", srcLabel: "Папка 7 · photo_53",
+        title: "Три типа фазовых траекторий автономной системы",
+        text: `
+          <p><strong>Теорема:</strong> Фазовыми траекториями автономной системы могут быть только кривые трёх типов:</p>
+          <ol>
+            <li>Точка (положение равновесия);</li>
+            <li>Замкнутая кривая без самопересечений (цикл);</li>
+            <li>Незамкнутая кривая без самопересечений.</li>
+          </ol>
+        `,
+        action: "Переписать 5 строчек из папки 7 (photo_53)."
+      },
+      {
+        id: 40, type: "user", mixed: false, block: "Автономные системы (твои листы)",
+        file: "40_[ТВОЁ]_photo_24_Особые_точки_автономных_систем.jpg", srcLabel: "Твоя папка 6 · photo_24",
+        title: "Особые точки автономных систем и жорданова форма",
+        text: `
+          <p>Определение особой точки (f(x*,y*) = 0, g(x*,y*) = 0), классификация линейных систем при det A ≠ 0 (единственная особая точка (0,0)), переход через матрицу T к жордановой форме.</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить страницу (photo_24, заполнена одна сторона)."
+      },
+      {
+        id: 41, type: "user", mixed: false, block: "Автономные системы (твои листы)",
+        file: "41_[ТВОЁ]_photo_23_Фазовые_портреты_узел_седло.jpg", srcLabel: "Твоя папка 6 · photo_23",
+        title: "Фазовые портреты: Узел и Седло",
+        text: `
+          <p>Случай I (λ₁ ≠ λ₂ ∈ ℝ): 1) одного знака — Узел (устойчивый при λ &lt; 0, неустойчивый при λ &gt; 0); 2) разных знаков — Седло (гиперболы, всегда неустойчиво). Начало пункта 3 (λ₁ = λ₂).</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_23)."
+      },
+      {
+        id: 42, type: "user", mixed: false, block: "Автономные системы (твои листы)",
+        file: "42_[ТВОЁ]_photo_12_Дикритический_вырожденный_узел_центр.jpg", srcLabel: "Твоя папка 6 · photo_12",
+        title: "Дикритический, вырожденный узлы и Центр",
+        text: `
+          <p>Кратные корни: 2 СВ — дикритический узел (лучи), 1 СВ — вырожденный узел. Комплексные корни (II): при α = 0 — особая точка типа Центр (окружности / эллипсы).</p>
+        `,
+        action: "ЦЕЛИКОМ: Вырвать и вклеить весь разворот (photo_12)."
+      },
+      {
+        id: 43, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "43_[ДОПИСАТЬ]_7_photo_59_Фокус_и_Пример1_портрета.jpg", srcLabel: "Папка 7 · photo_59",
+        title: "Особая точка «Фокус» + Пример 1 фазового портрета",
+        text: `
+          <p><strong>2) СЗ существенно комплексные:</strong> λ₁,₂ = α ± iβ (α ≠ 0). Жорданова форма J = [α β ; −β α]. Фазовые траектории — логарифмические спирали. Точка (0, 0) — <strong>фокус</strong> (при α &lt; 0 устойчивый, при α &gt; 0 неустойчивый).</p>
+          <p><strong>Пример 1:</strong> x' = 2x, &nbsp; y' = x + y. СЗ: λ₁ = 2, λ₂ = 1 (оба &gt; 0 ⇒ <strong>неустойчивый узел</strong>). Собственные векторы: h₁ = (1, 1)ᵀ, h₂ = (0, 1)ᵀ (оси, касание идёт к оси с меньшим |λ|, т.е. к h₂).</p>
+          <div class="draw-note">📊 Срисуй с фото спирали фокуса (уст./неуст.) и заготовку осей h₁, h₂.</div>
+        `,
+        action: "Переписать страницу и рисунки из папки 7 (photo_59)."
+      },
+      {
+        id: 44, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "44_[ДОПИСАТЬ]_7_photo_60_Пример2_фокус_и_Краевые_задачи.jpg", srcLabel: "Папка 7 · photo_60",
+        title: "Пример 2 (фокус) + Начало темы «Краевые задачи»",
+        text: `
+          <p><strong>Пример 2:</strong> dy/dx = (4x − 3y)/(x − 2y) ⇒ x' = x − 2y, y' = 4x − 3y. СЗ: λ₁,₂ = −1 ± 2i (α = −1 &lt; 0 ⇒ <strong>устойчивый фокус</strong>). Проверка направления закручивания в (1,0): (x', y') = (1, 4) — против часовой стрелки.</p>
+          <p><strong>Новая тема: «Краевые задачи»</strong>. В отличие от задачи Коши (условия заданы в одной точке x₀: y(x₀)=y₀, y'(x₀)=y₁), в краевой задаче условия задаются на концах отрезка [a, b]: <span class="formula">y(a) = A, &nbsp; y(b) = B</span> (упоминается функция Грина).</p>
+          <div class="draw-note">📊 Срисуй с фото графики из Примера 1 (узел) и Примера 2 (фокус).</div>
+        `,
+        action: "Переписать страницу и графики из папки 7 (photo_60)."
+      },
+      {
+        id: 45, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "45_[ДОПИСАТЬ]_7_photo_61_Краевые_задачи_примеры_1_2.jpg", srcLabel: "Папка 7 · photo_61",
+        title: "Краевые задачи: Примеры 1 и 2",
+        text: `
+          <p><strong>Пример 1:</strong> y'' = 2, &nbsp; y(0) = 0, &nbsp; y(1) = 0. Общее решение: y(x) = x² + C₁x + C₂. Из КУ: C₂ = 0, 1 + C₁ = 0 ⇒ C₁ = −1. Ответ: <strong>y(x) = x² − x</strong> (единственное решение).</p>
+          <p><strong>Пример 2:</strong> y'' + y = 1, &nbsp; y(0) = 0, &nbsp; y(π) = 0. Общее решение ЛНДУ: y<sub>о.н.</sub> = C₁cos x + C₂sin x + 1. Подставляем КУ: C₁ + 1 = 0 и −C₁ + 1 = 0 ⇒ система несовместна ⇒ <strong>решений нет</strong>.</p>
+        `,
+        action: "Переписать страницу целиком из папки 7 (photo_61)."
+      },
+      {
+        id: 46, type: "write", mixed: false, block: "Блок 5. Автономные системы, Фокус и Краевые задачи (стр. 37–39, 43–46)",
+        file: "46_[ДОПИСАТЬ]_7_photo_62_Краевая_задача_пример_3.jpg", srcLabel: "Папка 7 · photo_62",
+        title: "Краевая задача: Пример 3 (финал курса)",
+        text: `
+          <p><strong>Пример 3:</strong> y'' + y = 1, &nbsp; y(0) = 1, &nbsp; y(π) = 1.</p>
+          <p>Общее решение: y<sub>о.н.</sub> = C₁cos x + C₂sin x + 1. Подставляем КУ:</p>
+          <p>y(0) = C₁ + 1 = 1 ⇒ C₁ = 0; &nbsp; y(π) = −C₁ + 1 = 1 ⇒ C₁ = 0, а <strong>C₂ — любое число</strong>.</p>
+          <p>Ответ: <span class="formula">y(x) = C₂·sin x + 1</span> Краевая задача имеет <strong>бесчисленное множество решений</strong>.</p>
+        `,
+        action: "Переписать финальную страницу из папки 7 (photo_62)."
+      }
     ];
 
-    const STORAGE_KEY = "du_notes_done_v1";
+    const STORAGE_KEY = "du_notes_done_v2";
     let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
     let currentIdx = 0;
-    let userFilter = "all";
 
     function saveDone() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
@@ -773,7 +1137,7 @@
       img.onclick = () => openModal(path, `${s.id}. ${s.title} (${s.srcLabel})`);
 
       document.getElementById("foot-type").textContent = s.type === "user" ? (s.mixed ? "Твоя тетрадь (смешанный)" : "Твоя тетрадь (целиком)") : "Конспект товарища (папка 7)";
-      document.getElementById("foot-num").textContent = `Раздел: ${s.block}`;
+      document.getElementById("foot-num").textContent = s.block;
       document.getElementById("foot-open").href = path;
 
       document.getElementById("step-counter").textContent = `Шаг ${s.id} из ${STEPS.length}`;
@@ -790,8 +1154,7 @@
       }
 
       document.getElementById("step-title").textContent = s.title;
-      document.getElementById("step-desc").textContent = s.desc;
-      document.getElementById("step-content").innerHTML = `<strong>Что на странице:</strong> ${s.content}`;
+      document.getElementById("step-content").innerHTML = s.text;
 
       const act = document.getElementById("step-action");
       act.textContent = s.action;
@@ -827,33 +1190,6 @@
       });
     }
 
-    function renderUserTab() {
-      const container = document.getElementById("user-cards");
-      container.innerHTML = "";
-      const list = STEPS.filter(s => s.type === "user" && (userFilter === "all" || (userFilter === "mixed" ? s.mixed : !s.mixed)));
-      list.forEach(s => {
-        const path = imgPath(s);
-        const card = document.createElement("div");
-        card.className = "page-card" + (doneSet.has(s.id) ? " done-card" : "");
-        card.innerHTML = `
-          <div class="line">
-            <span class="counter">Шаг ${s.id}</span>
-            <span class="step-kind ${s.mixed ? "kind-mixed" : "kind-user"}">${s.mixed ? "СМЕШАННЫЙ" : "ЦЕЛИКОМ"}</span>
-          </div>
-          <h3>${s.title}</h3>
-          <img src="${path}" class="page-card-thumb" alt="${s.title}">
-          <div class="action-callout ${s.mixed ? "warn" : "info"}" style="margin-top:0;">${s.action}</div>
-          <div class="line" style="margin-top:auto;">
-            <a class="btn-link" href="${path}" target="_blank">Открыть ↗</a>
-            <button class="outline" data-jump="${s.id}">К шагу →</button>
-          </div>
-        `;
-        card.querySelector("img").onclick = () => openModal(path, `${s.id}. ${s.title}`);
-        card.querySelector("[data-jump]").onclick = () => switchTab("route", s.id - 1);
-        container.appendChild(card);
-      });
-    }
-
     function renderMissingTab() {
       const container = document.getElementById("missing-blocks");
       container.innerHTML = "";
@@ -873,37 +1209,47 @@
             <h2>${blockName}</h2>
             <span class="badge-seed">Выполнено ${doneCount} / ${items.length}</span>
           </div>
-          <div class="cards-grid"></div>
+          <div class="missing-list"></div>
         `;
-        const grid = sec.querySelector(".cards-grid");
+        const list = sec.querySelector(".missing-list");
         items.forEach(s => {
           const path = imgPath(s);
           const isDone = doneSet.has(s.id);
           const card = document.createElement("div");
-          card.className = "page-card" + (isDone ? " done-card" : "");
+          card.className = "missing-item" + (isDone ? " done-card" : "");
           card.innerHTML = `
-            <div class="line">
-              <span class="counter">Шаг ${s.id} · ${s.srcLabel}</span>
-              <span class="step-kind kind-write">ДОПИСАТЬ</span>
+            <div class="missing-photo-wrap">
+              <img src="${path}" alt="${s.title}" title="Нажми, чтобы увеличить">
+              <div class="line" style="font-size:0.8rem;">
+                <span class="quiet">${s.srcLabel}</span>
+                <a class="right-link" href="${path}" target="_blank" style="color:var(--green); font-weight:600; text-decoration:none;">Оригинал ↗</a>
+              </div>
             </div>
-            <h3>${s.title}</h3>
-            <img src="${path}" class="page-card-thumb" alt="${s.title}">
-            <p class="quiet" style="line-height:1.45;">${s.action}</p>
-            <div class="line" style="margin-top:auto;">
-              <a class="btn-link" href="${path}" target="_blank">Открыть ↗</a>
-              <button class="primary ${isDone ? "done-btn" : ""}" data-done="${s.id}" style="min-height:38px; padding:0 12px;">
-                ${isDone ? "Готово ✓" : "Дописал"}
-              </button>
+            <div class="missing-body">
+              <div class="line">
+                <span class="counter">Шаг ${s.id} в маршруте</span>
+                <span class="step-kind kind-write">ДОПИСАТЬ</span>
+              </div>
+              <h3>${s.title}</h3>
+              <div class="nb-sheet" style="margin-top:4px;">${s.text}</div>
+              <div class="action-callout write" style="margin-top:2px;">${s.action}</div>
+              <div class="line" style="margin-top:4px;">
+                <button class="outline" data-jump="${s.id}">Открыть в маршруте →</button>
+                <button class="primary ${isDone ? "done-btn" : ""}" data-done="${s.id}">
+                  ${isDone ? "Готово ✓" : "Отметить дописанным"}
+                </button>
+              </div>
             </div>
           `;
           card.querySelector("img").onclick = () => openModal(path, `${s.id}. ${s.title} (${s.srcLabel})`);
+          card.querySelector("[data-jump]").onclick = () => switchTab("route", s.id - 1);
           card.querySelector("[data-done]").onclick = () => {
             if (doneSet.has(s.id)) doneSet.delete(s.id); else doneSet.add(s.id);
             saveDone();
             renderMissingTab();
             renderGrid();
           };
-          grid.appendChild(card);
+          list.appendChild(card);
         });
         container.appendChild(sec);
       });
@@ -911,11 +1257,10 @@
 
     function switchTab(tabName, jumpIdx = null) {
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      ["route", "user", "missing", "cheatsheet"].forEach(t => {
+      ["route", "missing"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
       if (tabName === "route" && jumpIdx !== null) renderStep(jumpIdx);
-      if (tabName === "user") renderUserTab();
       if (tabName === "missing") renderMissingTab();
     }
 
@@ -928,18 +1273,7 @@
       document.getElementById("zoom-modal").classList.remove("open");
     }
 
-    // Event listeners
-    document.querySelectorAll("nav button").forEach(b => {
-      b.onclick = () => switchTab(b.dataset.tab);
-    });
-    document.querySelectorAll("[data-ufilter]").forEach(b => {
-      b.onclick = () => {
-        userFilter = b.dataset.ufilter;
-        document.querySelectorAll("[data-ufilter]").forEach(x => x.classList.remove("active-filter"));
-        b.classList.add("active-filter");
-        renderUserTab();
-      };
-    });
+    document.querySelectorAll("nav button").forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
     document.getElementById("btn-prev").onclick = () => { if (currentIdx > 0) renderStep(currentIdx - 1); };
     document.getElementById("btn-next").onclick = () => { if (currentIdx < STEPS.length - 1) renderStep(currentIdx + 1); };
     document.getElementById("btn-toggle-done").onclick = () => {
@@ -969,7 +1303,6 @@
       }
     });
 
-    // Init
     updateProgressBadge();
     renderStep(0);
   </script>
