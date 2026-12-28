@@ -530,6 +530,7 @@
           <h1>Поэтапная сборка тетради</h1>
         </div>
         <div class="tools">
+          <button class="outline" onclick="switchTab('smart')">↩ В Экономный допис</button>
           <button class="outline" id="btn-jump-next-undone">Следующий неготовый →</button>
           <button class="outline" id="btn-reset-progress">Сбросить</button>
         </div>
@@ -632,6 +633,7 @@
           </div>
 
           <h2 class="step-title" id="smart-title">Тема</h2>
+          <div class="action-callout info hidden" id="smart-before-user" style="margin-top:10px; padding:9px 13px; font-size:0.84rem;"></div>
 
           <div class="action-callout info hidden" id="smart-skip-box" style="margin-top:12px;"></div>
 
@@ -1124,7 +1126,7 @@
       // === ТВОИ ЛИСТЫ (Блок: ЛДУ n-го порядка) ===
       {
         id: 12, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)",
-        file: "12_[ТВОЁ]_photo_26_(низ_лев+прав)_ЛОДУ_n_пор_и_Вронский.jpg", srcLabel: "Твоя папка 6 · photo_26",
+        file: "12_[ТВОЁ]_photo_26_(низ_лев+прав)_ЛОДУ_n_пор_и_Вронский.jpg", srcLabel: "Шаг_12_photo_26",
         title: "ЛОДУ n-го порядка, линейная зависимость и Вронский",
         text: `
           <p>У тебя здесь уже записаны: постановка задачи Коши для ЛДУ n-го порядка, определение ЛОДУ y⁽ⁿ⁾ + a₁(x)y⁽ⁿ⁻¹⁾ + ... + aₙ(x)y = 0, три свойства решений ЛОДУ (y≡0, сумма, умножение на k), определения ЛЗ/ЛНЗ функций и начало определителя Вронского W(x).</p>
@@ -1133,7 +1135,7 @@
       },
       {
         id: 13, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
-        file: "13_[ТВОЁ]_photo_29_Т4_Вронский_Т5_Общ_реш_Лагранж.jpg", srcLabel: "Твоя папка 6 · photo_29",
+        file: "13_[ТВОЁ]_photo_29_Т4_Вронский_Т5_Общ_реш_Лагранж.jpg", srcLabel: "Шаг_13_photo_29",
         title: "Т.4 (о Вронскиане) и Т.5 (общее решение ЛОДУ), ЛНДУ",
         text: `
           <p>У тебя полностью записаны доказательства Т.4 (W(x) ≡ 0 ⇔ ЛЗ) и Т.5 (общее решение ЛОДУ y<sub>о.о.</sub> = C₁y₁ + ... + Cₙyₙ через ФСР и Крамера), а также свойства решений ЛНДУ и постановка метода Лагранжа.</p>
@@ -1142,7 +1144,7 @@
       },
       {
         id: 14, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
-        file: "14_[ТВОЁ]_photo_10_ЛНДУ_Лагранж_и_ЛОДУ_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_10",
+        file: "14_[ТВОЁ]_photo_10_ЛНДУ_Лагранж_и_ЛОДУ_пост_коэф.jpg", srcLabel: "Шаг_14_photo_10",
         title: "Метод Лагранжа + ЛОДУ 2-го пор. с пост. коэф. (D > 0)",
         text: `
           <p>Окончание темы ЛНДУ (метод вариации постоянных) + начало «ЛОДУ 2-го порядка с постоянными коэффициентами» (характеристическое уравнение λ² + aλ + b = 0, случай D &gt; 0, пример y'' − 5y' + 4y = 0).</p>
@@ -1151,7 +1153,7 @@
       },
       {
         id: 15, type: "user", mixed: false, block: "ЛДУ n-го порядка (твои листы)",
-        file: "15_[ТВОЁ]_photo_27_ЛОДУ_кратные_и_комплексные.jpg", srcLabel: "Твоя папка 6 · photo_27",
+        file: "15_[ТВОЁ]_photo_27_ЛОДУ_кратные_и_комплексные.jpg", srcLabel: "Шаг_15_photo_27",
         title: "ЛОДУ с пост. коэф.: случаи D = 0 и D < 0",
         text: `
           <p>Случай 2 (D = 0, кратный корень, проверка y₂ = x·e^(λx)), Случай 3 (D &lt; 0, формула Эйлера и переход к вещественным решениям e^(αx)(C₁cos βx + C₂sin βx)), начало обобщения на ЛОДУ n-го порядка.</p>
@@ -1160,7 +1162,7 @@
       },
       {
         id: 16, type: "user", mixed: true, block: "ЛДУ n-го порядка (твои листы)",
-        file: "16_[ТВОЁ]_photo_28_(верх_стр)_ЛОДУ_n_пор_и_ЛНДУ_МНК.jpg", srcLabel: "Твоя папка 6 · photo_28",
+        file: "16_[ТВОЁ]_photo_28_(верх_стр)_ЛОДУ_n_пор_и_ЛНДУ_МНК.jpg", srcLabel: "Шаг_16_photo_28",
         title: "ЛОДУ n-го порядка + ЛНДУ со спец. правой частью (МНК)",
         text: `
           <p>Правило составления ФСР для ЛОДУ n-го порядка и вид частного решения для квазиполинома y<sub>ч.н.</sub> = xˢ·e^(αx)(P(x)cos βx + Q(x)sin βx).</p>
@@ -1171,7 +1173,7 @@
       // === КОЛЕБАНИЯ И СИСТЕМЫ ===
       {
         id: 17, type: "user", mixed: true, block: "Блок 2. Колебания и Системы ДУ",
-        file: "17_[ТВОЁ]_photo_9_(низ_правой)_Колебания_начало.jpg", srcLabel: "Твоя папка 6 · photo_9",
+        file: "17_[ТВОЁ]_photo_9_(низ_правой)_Колебания_начало.jpg", srcLabel: "Шаг_17_photo_9",
         title: "Механические колебания (начало: свободные без трения)",
         text: `
           <p>Уравнение x'' + 2γx' + ω²x = f(t), случай свободных незатухающих колебаний (γ = 0, f(t) ≡ 0): x<sub>о.о.</sub>(t) = A·sin(ωt + φ) и график синусоиды.</p>
@@ -1302,7 +1304,7 @@
       },
       {
         id: 21, type: "user", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
-        file: "21_[ТВОЁ]_photo_32_Резонанс_Системы_ДУ_Сведение.jpg", srcLabel: "Твоя папка 6 · photo_32",
+        file: "21_[ТВОЁ]_photo_32_Резонанс_Системы_ДУ_Сведение.jpg", srcLabel: "Шаг_21_photo_32",
         title: "Резонанс + Системы ДУ + Сведение ЛНДУ к ЛНС",
         text: `
           <p>У тебя тут: A, φ через НУ, вынужденные колебания и резонанс, нормальная форма системы ДУ, задача Коши, линейные системы y' = A(x)y + F(x) и пример сведения ДУ n-го порядка к системе.</p>
@@ -1311,7 +1313,7 @@
       },
       {
         id: 22, type: "user", mixed: false, block: "Блок 2. Колебания и Системы ДУ",
-        file: "22_[ТВОЁ]_photo_31_ФСР_ЛОС_Эйлер_простые_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_31",
+        file: "22_[ТВОЁ]_photo_31_ФСР_ЛОС_Эйлер_простые_СЗ.jpg", srcLabel: "Шаг_22_photo_31",
         title: "ФСР ЛОС, метод Эйлера, теорема о простых вещ. СЗ",
         text: `
           <p>Сведение ДУ 3-го порядка к системе, определения ФСР и вронскиана ЛОС, метод Эйлера (y = h·e^(λx) ⇒ Ah = λh), лемма и теорема об общем решении ЛОС с простыми вещественными СЗ с доказательством.</p>
@@ -1320,7 +1322,7 @@
       },
       {
         id: 23, type: "user", mixed: true, block: "Блок 2. Колебания и Системы ДУ",
-        file: "23_[ТВОЁ]_photo_8_(верх_стр)_ЛОС_кратные_СЗ.jpg", srcLabel: "Твоя папка 6 · photo_8",
+        file: "23_[ТВОЁ]_photo_8_(верх_стр)_ЛОС_кратные_СЗ.jpg", srcLabel: "Шаг_23_photo_8",
         title: "ЛОС с пост. коэф.: случай кратных СЗ",
         text: `
           <p>Разбор кратного собственного значения λ кратности k, присоединённые векторы h₁, h₂... и вид слагаемых C₁h₁e^(λx) + C₂(h₁x + h₂)e^(λx) + ...</p>
@@ -1431,7 +1433,7 @@
       },
       {
         id: 27, type: "user", mixed: true, block: "Теория устойчивости (твои листы)",
-        file: "27_[ТВОЁ]_photo_7_(низ_стр)_Виды_устойчивости.jpg", srcLabel: "Твоя папка 6 · photo_7",
+        file: "27_[ТВОЁ]_photo_7_(низ_стр)_Виды_устойчивости.jpg", srcLabel: "Шаг_27_photo_7",
         title: "Устойчивость по Ляпунову и виды устойчивости",
         text: `
           <p>График с (ε, δ)-трубкой, асимптотическая устойчивость, почти асимптотическая устойчивость, неустойчивость.</p>
@@ -1440,7 +1442,7 @@
       },
       {
         id: 28, type: "user", mixed: false, block: "Теория устойчивости (твои листы)",
-        file: "28_[ТВОЁ]_photo_5_Устойчивость_Ляпунова_ЛОС_ЛНС_Сл1.jpg", srcLabel: "Твоя папка 6 · photo_5",
+        file: "28_[ТВОЁ]_photo_5_Устойчивость_Ляпунова_ЛОС_ЛНС_Сл1.jpg", srcLabel: "Шаг_28_photo_5",
         title: "Устойчивость систем ДУ (сведение ЛНС к ЛОС, Следствие 1)",
         text: `
           <p>Строгое определение устойчивости по Ляпунову для систем y' = f(x, y), сведение ЛНС к нулевому решению ЛОС через z(x) = y(x) − ỹ(x), теорема об эквивалентности и Следствие 1.</p>
@@ -1449,7 +1451,7 @@
       },
       {
         id: 29, type: "user", mixed: false, block: "Теория устойчивости (твои листы)",
-        file: "29_[ТВОЁ]_photo_6_Сл2_Т2_уст_и_ЛОС_пост_коэф.jpg", srcLabel: "Твоя папка 6 · photo_6",
+        file: "29_[ТВОЁ]_photo_6_Сл2_Т2_уст_и_ЛОС_пост_коэф.jpg", srcLabel: "Шаг_29_photo_6",
         title: "Следствие 2, Теорема 2 + ЛОС с пост. коэф.",
         text: `
           <p>Следствие 2 (устойчивость ЛНС не зависит от правой части f(x)), Теорема 2 (асимпт. уст. ЛОС ⇔ каждое решение стремится к 0 при x → ∞) и введение в ЛОС с пост. коэф.</p>
@@ -1615,7 +1617,7 @@
       },
       {
         id: 34, type: "user", mixed: true, block: "Теория устойчивости (твои листы)",
-        file: "34_[ТВОЁ]_photo_3_(верх_стр)_Кратн_СЗ_и_1е_приближение.jpg", srcLabel: "Твоя папка 6 · photo_3",
+        file: "34_[ТВОЁ]_photo_3_(верх_стр)_Кратн_СЗ_и_1е_приближение.jpg", srcLabel: "Шаг_34_photo_3",
         title: "Кратные СЗ + начало «Устойчивости по 1-му приближению»",
         text: `
           <p>Формулы для кратных СЗ и начало темы «Устойчивость по первому приближению» (обрывается на фразе «Устойчивость не учитывает...»).</p>
@@ -1806,7 +1808,7 @@
       },
       {
         id: 40, type: "user", mixed: false, block: "Автономные системы (твои листы)",
-        file: "40_[ТВОЁ]_photo_24_Особые_точки_автономных_систем.jpg", srcLabel: "Твоя папка 6 · photo_24",
+        file: "40_[ТВОЁ]_photo_24_Особые_точки_автономных_систем.jpg", srcLabel: "Шаг_40_photo_24",
         title: "Особые точки автономных систем и жорданова форма",
         text: `
           <p>Определение особой точки (f(x*,y*) = 0, g(x*,y*) = 0), классификация линейных систем при det A ≠ 0 (единственная особая точка (0,0)), переход через матрицу T к жордановой форме.</p>
@@ -1815,7 +1817,7 @@
       },
       {
         id: 41, type: "user", mixed: false, block: "Автономные системы (твои листы)",
-        file: "41_[ТВОЁ]_photo_23_Фазовые_портреты_узел_седло.jpg", srcLabel: "Твоя папка 6 · photo_23",
+        file: "41_[ТВОЁ]_photo_23_Фазовые_портреты_узел_седло.jpg", srcLabel: "Шаг_41_photo_23",
         title: "Фазовые портреты: Узел и Седло",
         text: `
           <p>Случай I (λ₁ ≠ λ₂ ∈ ℝ): 1) одного знака — Узел (устойчивый при λ &lt; 0, неустойчивый при λ &gt; 0); 2) разных знаков — Седло (гиперболы, всегда неустойчиво). Начало пункта 3 (λ₁ = λ₂).</p>
@@ -1824,7 +1826,7 @@
       },
       {
         id: 42, type: "user", mixed: false, block: "Автономные системы (твои листы)",
-        file: "42_[ТВОЁ]_photo_12_Дикритический_вырожденный_узел_центр.jpg", srcLabel: "Твоя папка 6 · photo_12",
+        file: "42_[ТВОЁ]_photo_12_Дикритический_вырожденный_узел_центр.jpg", srcLabel: "Шаг_42_photo_12",
         title: "Дикритический, вырожденный узлы и Центр",
         text: `
           <p>Кратные корни: 2 СВ — дикритический узел (лучи), 1 СВ — вырожденный узел. Комплексные корни (II): при α = 0 — особая точка типа Центр (окружности / эллипсы).</p>
@@ -2291,7 +2293,21 @@
       document.getElementById("smart-foot-save").textContent = s.block;
       document.getElementById("smart-foot-open").href = path;
 
-      document.getElementById("smart-counter").textContent = `Лист ${idx + 1} из ${SMART_STEPS.length} (Шаг ${s.id} маршрута)`;
+      document.getElementById("smart-counter").textContent = `Шаг ${s.id} маршрута · (${idx + 1}-й из ${SMART_STEPS.length} на допис)`;
+      const beforeBox = document.getElementById("smart-before-user");
+      const prevUsers = [];
+      let pIdx = STEPS.findIndex(x => x.id === s.id) - 1;
+      while (pIdx >= 0 && STEPS[pIdx].type === "user") {
+        prevUsers.unshift(STEPS[pIdx]);
+        pIdx--;
+      }
+      if (prevUsers.length > 0) {
+        const rangeStr = prevUsers.length === 1 ? `Шаг ${prevUsers[0].id}` : `Шаги ${prevUsers[0].id}–${prevUsers[prevUsers.length - 1].id}`;
+        beforeBox.innerHTML = `⬆️ <strong>Сюда уже вклеены твои (${rangeStr}):</strong> ` + prevUsers.map(u => `<span style="background:#fff; padding:1px 6px; border-radius:5px; border:1px solid #bde3d7; margin-left:4px;">${u.srcLabel}</span>`).join(" ");
+        beforeBox.classList.remove("hidden");
+      } else {
+        beforeBox.classList.add("hidden");
+      }
       const badge = document.getElementById("smart-badge");
       if (ov) {
         badge.className = "step-kind kind-user";
@@ -2338,7 +2354,7 @@
                 <button class="outline" style="min-height:28px; padding:0 9px; font-size:0.78rem; color:var(--green-dark); border-color:#94c8bb;" onclick="switchTab('route', ${u.id - 1})">К шагу →</button>
               </span>
             </div>
-          `).join("");
+          `).join("") + (idx + 1 < SMART_STEPS.length ? `<div style="font-size:0.84rem; padding-top:2px;">👉 <strong>После вклейки переходи к Шагу ${SMART_STEPS[idx + 1].id}:</strong> ${SMART_STEPS[idx + 1].title}</div>` : "");
         afterBox.classList.remove("hidden");
       } else {
         afterBox.classList.add("hidden");
@@ -2379,8 +2395,8 @@
         if (afterUser.length > 0) {
           const uBtn = document.createElement("button");
           uBtn.style.cssText = "background:#e5f6ef; border-color:#7cc7af; color:#054d3f; font-weight:650;";
-          const rangeStr = afterUser.length === 1 ? `Шаг ${afterUser[0].id}` : `Шаги ${afterUser[0].id}–${afterUser[afterUser.length - 1].id}`;
-          uBtn.innerHTML = `<span class="num" style="color:var(--green);">📎</span><span class="lbl">Вклей свои: ${rangeStr} (${afterUser.length} шт.) →</span>`;
+          const rangeStr = afterUser.length === 1 ? `${afterUser[0].id}` : `${afterUser[0].id}–${afterUser[afterUser.length - 1].id}`; const nextSmartId = (i + 1 < SMART_STEPS.length) ? ` → далее ${SMART_STEPS[i + 1].id}` : "";
+          uBtn.innerHTML = `<span class="num" style="color:var(--green);">📎</span><span class="lbl">Вклей свои: ${rangeStr}${nextSmartId}</span>`;
           uBtn.title = afterUser.map(u => `${u.srcLabel}: ${u.title}`).join("\n");
           uBtn.onclick = () => {
             switchTab("route", afterUser[0].id - 1);
