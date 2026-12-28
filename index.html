@@ -511,9 +511,11 @@
       </div>
 
       <nav>
-        <button class="active" data-tab="route">Поэтапный маршрут (46)</button>
-        <button data-tab="smart">Экономный допис (~22 стр.)</button>
-        <button data-tab="missing">Только то, что дописать (30)</button>
+        <button class="active" data-tab="route">ДУ: Маршрут (46)</button>
+        <button data-tab="smart">ДУ: Экономно (~22 стр.)</button>
+        <button data-tab="missing">ДУ: Дописать (30)</button>
+        <button data-tab="dm-route">ДМ: Маршрут (16)</button>
+        <button data-tab="dm-smart">ДМ: Дописать (7)</button>
       </nav>
 
       <div class="badge-seed" id="progress-badge">Готово 0 / 46</div>
@@ -685,6 +687,143 @@
         </div>
       </div>
       <div id="missing-blocks"></div>
+    </section>
+
+
+    <!-- ==================== TAB 4: ДМ МАРШРУТ (16) ==================== -->
+    <section id="tab-dm-route" class="hidden">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">Дискретная математика · 2-я аттестация (Асимптотика, Графы, Сети)</div>
+          <h1>ДМ: Поэтапная сборка тетради</h1>
+        </div>
+        <div class="tools">
+          <button class="outline" onclick="switchTab('dm-smart')">↩ К списку «ДМ: Дописать»</button>
+          <button class="outline" id="btn-dm-next-undone">Следующий неготовый →</button>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="box canvas">
+          <div class="line">
+            <strong id="dm-filename" style="font-size:0.88rem; color:var(--ink);">Загрузка...</strong>
+            <span class="quiet" id="dm-source">...</span>
+          </div>
+          <div class="dots">
+            <img id="dm-img" class="photo-preview" src="" alt="Страница ДМ" title="Нажми, чтобы увеличить">
+          </div>
+          <div class="canvasfoot">
+            <span id="dm-foot-type">—</span>
+            <span id="dm-foot-block">—</span>
+            <a id="dm-foot-open" class="right-link" href="#" target="_blank">Открыть фото в новой вкладке ↗</a>
+          </div>
+        </div>
+
+        <div class="box question">
+          <div class="line">
+            <span class="counter" id="dm-counter">Шаг 1 из 16</span>
+            <span class="step-kind kind-user" id="dm-badge">ТВОЁ</span>
+          </div>
+
+          <h2 class="step-title" id="dm-title">Тема</h2>
+
+          <div class="nb-sheet" id="dm-content">Загрузка...</div>
+          <details class="summary-callout hidden" id="dm-summary-box">
+            <summary>💡 Пересказ (средний конспект)</summary>
+            <div class="summary-body nb-sheet" style="margin-top:8px; border:0; background:transparent; padding:8px 0 0 0;" id="dm-summary"></div>
+          </details>
+
+          <div class="action-callout info" id="dm-action">Инструкция...</div>
+
+          <div class="step-footer">
+            <div style="display:flex; gap:8px;">
+              <button class="outline" id="btn-dm-prev">← Назад</button>
+              <button class="outline" id="btn-dm-next">Далее →</button>
+            </div>
+            <button class="primary" id="btn-dm-done">Отметить готовым</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box steps-card">
+        <div class="line" style="flex-wrap:wrap;">
+          <h3>Все 16 страниц по ДМ (2-я аттестация)</h3>
+          <div style="display:flex; gap:14px; font-size:0.82rem; color:var(--muted);">
+            <span><span class="tag-dot dot-user" style="display:inline-block; margin-right:5px;"></span>Твой лист (9)</span>
+            <span><span class="tag-dot dot-write" style="display:inline-block; margin-right:5px;"></span>Дописать из 8 (7)</span>
+          </div>
+        </div>
+        <div class="steps-grid" id="dm-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ДМ ДОПИСАТЬ (7) ==================== -->
+    <section id="tab-dm-smart" class="hidden">
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">Из Новой папки (8) · Устойчивость, раскраска, циклы и сети</div>
+          <h1>ДМ: Что нужно дописать (7 страниц)</h1>
+        </div>
+        <div class="tools">
+          <span class="badge-seed" id="dm-missing-counter">Дописано 0 / 7</span>
+          <button class="outline" id="btn-dm-smart-next-undone">Следующий неготовый →</button>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="box canvas">
+          <div class="line">
+            <strong id="dms-filename" style="font-size:0.88rem; color:var(--ink);">Загрузка...</strong>
+            <span class="quiet" id="dms-source">...</span>
+          </div>
+          <div class="dots">
+            <img id="dms-img" class="photo-preview" src="" alt="Страница ДМ" title="Нажми, чтобы увеличить">
+          </div>
+          <div class="canvasfoot">
+            <span id="dms-foot-mode">—</span>
+            <span id="dms-foot-block">—</span>
+            <a id="dms-foot-open" class="right-link" href="#" target="_blank">Открыть фото в новой вкладке ↗</a>
+          </div>
+        </div>
+
+        <div class="box question">
+          <div class="line">
+            <span class="counter" id="dms-counter">1 из 7</span>
+            <span class="step-kind kind-write" id="dms-badge">ДОПИСАТЬ</span>
+          </div>
+
+          <h2 class="step-title" id="dms-title">Тема</h2>
+          <div class="action-callout info hidden" id="dms-before-user" style="margin-top:10px; padding:9px 13px; font-size:0.84rem;"></div>
+
+          <div class="nb-sheet" id="dms-content">Загрузка...</div>
+          <details class="summary-callout hidden" id="dms-summary-box">
+            <summary>💡 Пересказ (средний конспект)</summary>
+            <div class="summary-body nb-sheet" style="margin-top:8px; border:0; background:transparent; padding:8px 0 0 0;" id="dms-summary"></div>
+          </details>
+
+          <div class="action-callout write" id="dms-action">Инструкция...</div>
+          <div class="action-callout info hidden" id="dms-after-user" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div class="step-footer">
+            <div style="display:flex; gap:8px;">
+              <button class="outline" id="btn-dms-prev">← Назад</button>
+              <button class="outline" id="btn-dms-next">Далее →</button>
+            </div>
+            <button class="primary" id="btn-dms-done">Дописал ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="box steps-card">
+        <div class="line" style="flex-wrap:wrap;">
+          <h3>Страницы ДМ для дописывания + вклейки твоих листов</h3>
+          <div style="display:flex; gap:14px; font-size:0.82rem; color:var(--muted);">
+            <span><span class="tag-dot dot-write" style="display:inline-block; margin-right:5px;"></span>Дописать (7)</span>
+            <span><span class="tag-dot dot-user" style="display:inline-block; margin-right:5px;"></span>Вклейка твоих листов</span>
+          </div>
+        </div>
+        <div class="steps-grid" id="dms-grid"></div>
+      </div>
     </section>
 
   </main>
@@ -2409,15 +2548,22 @@
 
     function switchTab(tabName, jumpIdx = null) {
       document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      ["route", "smart", "missing"].forEach(t => {
+      ["route", "smart", "missing", "dm-route", "dm-smart"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
       });
+      if (tabName.startsWith("dm-")) {
+        updateDmBadge();
+      } else {
+        updateProgressBadge();
+      }
       if (tabName === "route") {
         if (jumpIdx !== null) renderStep(jumpIdx);
         else renderStep(currentIdx);
       }
       if (tabName === "smart") renderSmartStep(smartIdx);
       if (tabName === "missing") renderMissingTab();
+      if (tabName === "dm-route") renderDmStep(jumpIdx !== null ? jumpIdx : dmIdx);
+      if (tabName === "dm-smart") renderDmSmartStep(dmsIdx);
     }
 
     function openModal(src, caption) {
@@ -2470,6 +2616,450 @@
         if (e.key === "ArrowRight" && currentIdx < STEPS.length - 1) renderStep(currentIdx + 1);
       }
     });
+
+
+    const DM_STEPS = [
+      {
+        id: 1, type: "user", mixed: true, block: "Асимптотический анализ (твои листы)",
+        file: "Шаг_01_photo_8_(низ_стр)_Асимптотика_определения_графики.jpg", srcLabel: "Шаг_01_photo_8",
+        title: "Асимптотический анализ: O, Ω, Θ и графики",
+        text: `<p>У тебя на нижней странице (под меткой «1») уже написаны определения классов O(g(n)), Ω(g(n)), Θ(g(n)) и нарисованы 3 графика.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать/вклеить только НИЖНЮЮ страницу (ДМ с меткой «1»). Сверху — ДУ."
+      },
+      {
+        id: 2, type: "user", mixed: true, block: "Асимптотический анализ (твои листы)",
+        file: "Шаг_02_photo_28_(низ_лев+прав)_Свойства_O_Theta_Omega.jpg", srcLabel: "Шаг_02_photo_28",
+        title: "Свойства асимптотических отношений (O, Θ, Ω)",
+        text: `<p>У тебя на нижней левой + правой странице (под меткой «4») написаны свойства суммы/произведения с доказательством, рефлексивность, симметричность, транзитивность, перестановка f и g.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Верх левой стр. — ДУ. Вклеить низ левой + всю правую страницу (метка «4»)."
+      },
+      {
+        id: 3, type: "user", mixed: true, block: "Асимптотический анализ (твои листы)",
+        file: "Шаг_03_photo_9_(верх_стр)_Предел_L_лемма_о_полиноме.jpg", srcLabel: "Шаг_03_photo_9",
+        title: "Лемма о скорости роста полинома и предел L",
+        text: `<p>На верхней странице (метка «5») написана лемма о скорости роста полинома, сравнение через предел L = lim F(n)/g(n) (4 случая), а внизу введение в алгебраические системы.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Взять ВЕРХНЮЮ страницу (метка «5»). Снизу справа — ДУ."
+      },
+      {
+        id: 4, type: "user", mixed: true, block: "Графы: основы, Эйлер, Гамильтон (твои листы)",
+        file: "Шаг_04_photo_9_(низ_верх)_Способы_задания_графов.jpg", srcLabel: "Шаг_04_photo_9",
+        title: "Базовые операции алгоритмов + Список смежности",
+        text: `<p>На верхней половине нижней страницы (метка «6», до красной пометки «ДУ») написаны случаи анализа (B, W, A) и список смежности графа (n+2m / n+m).</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Отрезать только ВЕРХНЮЮ ПОЛОВИНУ нижней страницы (до пометки «ДУ»)."
+      },
+      {
+        id: 5, type: "user", mixed: true, block: "Графы: основы, Эйлер, Гамильтон (твои листы)",
+        file: "Шаг_05_photo_2_(верх_стр)_Эйлеровы_графы_мосты.jpg", srcLabel: "Шаг_05_photo_2",
+        title: "Эйлеровы графы, мосты Кёнигсберга, теорема Эйлера",
+        text: `<p>На верхнем листе (метка «7») написаны определения Эйлерова цикла/пути, задача о 7 мостах 1736 г. и теорема Эйлера.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Взять ВЕРХНИЙ лист (метка «7»). Снизу — практика по асимптотике."
+      },
+      {
+        id: 6, type: "user", mixed: true, block: "Графы: основы, Эйлер, Гамильтон (твои листы)",
+        file: "Шаг_06_photo_1_(перед_стр)_Флёри_почтальон_Гамильтоновы.jpg", srcLabel: "Шаг_06_photo_1",
+        title: "Метод Флёри, китайский почтальон, Гамильтоновы графы",
+        text: `<p>На переднем листе (метка «8») написан метод Флёри, задача китайского почтальона, определения Гамильтонова пути/цикла и признаки гамильтоновости.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Взять ПЕРЕДНИЙ лист (метка «8»)."
+      },
+      {
+        id: 7, type: "user", mixed: true, block: "Графы: основы, Эйлер, Гамильтон (твои листы)",
+        file: "Шаг_07_photo_33_(низ_стр)_Задача_коммивояжёра.jpg", srcLabel: "Шаг_07_photo_33",
+        title: "Методы поиска гам. циклов и Задача коммивояжёра",
+        text: `<p>На нижней странице (метка «9») написаны метод Робертса и Флореса, задача Гамильтона (1859) и задача коммивояжёра.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Взять НИЖНЮЮ страницу (метка «9», верхняя половина — до задачи 77.2)."
+      },
+      {
+        id: 8, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "08.jpg", srcLabel: "Папка 8 · photo_26",
+        title: "Число внутренней устойчивости графа (независимое множество)",
+        text: `
+          <p>треб. найти кратчайший путь из s в t.</p>
+          <p><strong>Число внутренней устойчивости графа.</strong></p>
+          <p>Мн-во A называется максимально [внутренне устойчивым]</p>
+          <p>G = G(V, X) граф, где V — мн-во вершин, X — мн-во ребер</p>
+          <p>[если] никакие вершины мн-ва A не соединены ребром, и если его нельзя пополнить ни одним элементом (A ⊆ V)</p>
+          <div class="draw-note">📊 [Рисунок: граф из 5 вершин x₁, x₂, x₃, x₄, x₅]</div>
+          <p>{x₁, x₅}; {x₃}; {x₂}.</p>
+          <p>Число элементов [наибольшего такого множества] называется числом внутренней устойчивости α(G).</p>
+          <p><strong>Пример:</strong> Задача о 8 ферзях</p>
+          <p>Чему равно наибольшее кол-во ферзей, чтобы ни один не был под ударом?</p>
+        `,
+        summary: `
+          <p><span class="tag">Опр</span><strong>Внутренне устойчивое (независимое) множество A ⊆ V</strong> — подмножество вершин, никакие две из которых не соединены ребром.</p>
+          <p><strong>Максимально внутренне устойчивое:</strong> нельзя добавить ни одну вершину без нарушения свойства. <strong>Число внутренней устойчивости α(G)</strong> — мощность наибольшего внутренне устойчивого множества.</p>
+          <p><strong>Пример (Задача о 8 ферзях):</strong> на доске 8×8 расставить макс. число ферзей, не бьющих друг друга (α = 8).</p>
+        `,
+        action: "Переписать полностью из папки 8 (photo_26) и срисовать граф из 5 вершин."
+      },
+      {
+        id: 9, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "09.jpg", srcLabel: "Папка 8 · photo_27",
+        title: "Примеры задач на внутреннюю устойчивость (ферзи, ресурсы, кодирование)",
+        text: `
+          <p><strong>Решение (8 ферзей):</strong> Вершина графа — это клетки доски (64 вершины), [рёбра — ходы по строкам, столбцам или диагоналям]. Всего 92 варианта, но инвариантных (существенно различных) 12.</p>
+          <p><strong>2 Задача (распределение ресурсов):</strong></p>
+          <p>Пусть [вершины — процессы/задачи]. Две вершины соединены ребром, если для их выполнения треб. общие ресурсы. Это макс. число [одновременно выполняемых процессов].</p>
+          <p><strong>Задача теории кодирования:</strong></p>
+          <p>Пусть V₅ (граф по перепутанию сигналов).</p>
+          <div class="draw-note">📊 [Рисунок: двудольный граф между {a,b,c,d,e} и {p,q,r,s,t}, а также цикл из 5 вершин a, b, c, d, e]</div>
+          <p>Тогда наибольшее кол-во несмежных вершин — это наибольшее кол-во неперепутанных сигналов.</p>
+        `,
+        summary: `
+          <p><strong>Три практических приложения числа внутренней устойчивости α(G):</strong></p>
+          <ol>
+            <li><strong>Задача о 8 ферзях:</strong> 64 вершины-клетки; всего 92 решения, инвариантных — 12.</li>
+            <li><strong>Распределение ресурсов:</strong> вершины — задачи, ребро — общий ресурс; α(G) — макс. число параллельных задач.</li>
+            <li><strong>Теория кодирования (граф путаницы V₅):</strong> макс. число несмежных вершин — макс. число безошибочных сигналов (α(C₅) = 2).</li>
+          </ol>
+        `,
+        action: "Переписать из папки 8 (photo_27) и срисовать 5-угольник (цикл)."
+      },
+      {
+        id: 10, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "10.jpg", srcLabel: "Папка 8 · photo_28",
+        title: "Число внешней устойчивости β(G), Ядро графа, α(G) ≥ β(G)",
+        text: `
+          <p><strong>Число внешней устойчивости β(G):</strong></p>
+          <p>Множество A ⊆ V называется внешне устойчивым, если каждая вершина из A̅ = V \ A [соединена ребром хотя бы с одной вершиной из A]. [Минимально внешне устойчивое] — если из него нельзя удалить ни один элемент без нарушения свойства внешней устойчивости.</p>
+          <p>β(G) — наименьшая мощность. Пример: чему равно наименьшее кол-во ферзей, которых можно расставить на доске, чтобы каждая клетка была под ударом (β = 5).</p>
+          <p><strong>Ядро графа:</strong> Пусть G = (V, X). Подмножество S ⊆ V называется ядром, если оно одновременно внутренне устойчивое и внешне устойчивое.</p>
+          <p><strong>Соотношение для графа G (имеющего ядро): α(G) ≥ β(G).</strong></p>
+          <p><strong>Доказательство:</strong> Пусть S — ядро графа G, A — внутр. уст. мн-во, B — внешне уст. мн-во; α(G) = max|A| ≥ |S| (т.к. S — внутр. уст. мн-во) ≥ min|B| = β(G) (т.к. S — внешне уст. мн-во).</p>
+          <div class="draw-note">📊 [Рисунок: пример графа с вершинами v₁..v₈]</div>
+          <p>A₁ = {v₁, v₃} внутр. уст. мн-во; A₂ = {v₄, v₇} макс. внутр. уст. мн-во; A₃ = {v₁, v₂, v₃, v₇} наибольшее внутр. уст. мн-во ⇒ α(G) = 4.</p>
+        `,
+        summary: `
+          <p><span class="tag">Опр</span><strong>Внешне устойчивое мн-во A ⊆ V:</strong> любая вершина вне A смежна хотя бы с одной из A. <strong>β(G)</strong> — минимальная мощность такого множества.</p>
+          <p><span class="tag">Опр</span><strong>Ядро графа S:</strong> множество, которое одновременно внутренне и внешне устойчиво.</p>
+          <p><span class="tag">Тн</span>Если в графе есть ядро S, то <strong>α(G) ≥ β(G)</strong>. <em>Д-во:</em> α(G) = max|A| ≥ |S| ≥ min|B| = β(G).</p>
+        `,
+        action: "Переписать полностью из папки 8 (photo_28) + срисовать пример с v₁..v₈."
+      },
+      {
+        id: 11, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "11.jpg", srcLabel: "Папка 8 · photo_29",
+        title: "Хроматическое число графа γ(G) и связь между α(G), γ(G), n",
+        text: `
+          <p><strong>Хроматическое число:</strong></p>
+          <p>Граф называется k-хроматическим, если его вершины окрашены в k цветов [так, что смежные вершины имеют разные цвета].</p>
+          <p><strong>Определение:</strong> Минимальное число k, при котором граф k-хроматичен, называется хроматическим числом графа — <strong>γ(G)</strong>.</p>
+          <div class="draw-note">📊 [Рисунок: два графа — слева крестообразный граф γ(G) = 2; справа K₄ с γ(G) = 4]</div>
+          <p>Примечание: в определении кол-во цветов должно быть минимальным.</p>
+          <p><strong>Найти соотношение, связывающее α(G), γ(G) и n:</strong></p>
+          <p>n — число вершин (|V| = n). X₁ — мн-во вершин, окрашенных в 1-й цвет; X₂ — во 2-й цвет; ... X<sub>γ</sub> — в цвет γ.</p>
+          <p>{ X = X₁ ∪ X₂ ∪ ... ∪ X<sub>γ</sub> ; Xᵢ ∩ Xⱼ = ∅ (i ≠ j) ; Xᵢ ≠ ∅ } — разбиение X.</p>
+          <p>Так как вершины одного цвета не смежны: |Xᵢ| ≤ α для всех i = 1..γ.</p>
+          <p>Складываем: n = |X₁| + ... + |X<sub>γ</sub>| ≤ γ(G) · α(G) ⇒ <strong>γ(G) ≥ n / α(G)</strong>.</p>
+        `,
+        summary: `
+          <p><span class="tag">Опр</span><strong>Хроматическое число γ(G)</strong> — минимальное число цветов, в которые можно правильно раскрасить вершины графа.</p>
+          <p><span class="tag">Оценка</span>Разбиваем вершины на γ одноцветных независимых классов X₁,...,X<sub>γ</sub>. Так как |Xᵢ| ≤ α(G), то <strong>n ≤ γ(G)·α(G)</strong>, откуда <span class="formula">γ(G) ≥ n / α(G)</span></p>
+        `,
+        action: "Переписать из папки 8 (photo_29) с двумя маленькими рисунками."
+      },
+      {
+        id: 12, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "12.jpg", srcLabel: "Папка 8 · photo_30",
+        title: "Задача раскраски (пересечения отрезков) + Цикломатическое число",
+        text: `
+          <p><strong>Задача раскраски:</strong> Даны следующие точки и отрезки.</p>
+          <div class="draw-note">📊 [Рисунок: прямоугольник с диагоналями и граф из 9 вершин v₁..v₉]</div>
+          <p>Построим граф, где вершины — 9 соединений (отрезков). Вершины соединяются ребром, если соответствующие отрезки пересекаются.</p>
+          <p>v₂, v₅, v₁, v₉ — соединены на 1 этапе (цвет A); v₇, v₃, v₈ — на 2 этапе (цвет B); v₄ — на 3 этапе (цвет C). Так как 2 &lt; γ ≤ 3 ⇒ γ = 3.</p>
+          <p><strong>Цикломатическое число графов.</strong></p>
+          <p>Рассмотрим неориентированный граф. Сколько независимых циклов в графе?</p>
+          <div class="draw-note">📊 [Рисунок: прямоугольник v₁v₂v₃v₄ с диагональю v₂v₄]</div>
+          <p>μ₁ = [v₁, v₂, v₄, v₁], μ₂ = [v₂, v₃, v₄, v₂] — независимые; μ₃ = [v₁, v₂, v₃, v₄, v₁].</p>
+          <p>Пусть m — число ребер, n — число вершин, p — число компонент связности графа, тогда: <strong>V(G) = m − n + p</strong> — цикломатическое число графа.</p>
+        `,
+        summary: `
+          <p><strong>Задача раскраски:</strong> отрезки → вершины, пересечения → рёбра; цвета = этапы разводки (γ = 3).</p>
+          <p><span class="tag">Опр</span><strong>Цикломатическое число V(G)</strong> (число независимых циклов): <span class="formula">V(G) = m − n + p</span> где m — рёбра, n — вершины, p — компоненты связности.</p>
+        `,
+        action: "Переписать из папки 8 (photo_30) + оба чертежа."
+      },
+      {
+        id: 13, type: "write", mixed: false, block: "Блок ДМ-1. Устойчивость, ядро, раскраска и циклы (стр. 8–13)",
+        file: "13.jpg", srcLabel: "Папка 8 · photo_31",
+        title: "Цикломатическое число связного графа + Проблема 4 красок",
+        text: `
+          <p>Если граф связен (p = 1), то <strong>V(G) = m − n + 1</strong>.</p>
+          <p><strong>Проблема 4 красок</strong></p>
+          <p>Проблема раскраски плоских графов — одна из самых известных проблем теории графов (середина XIX века). Вопрос: достаточно ли 4 красок для раскраски произвольной географической карты, чтобы 2 соседние страны (имеющие общую границу ненулевой длины, без анклавов) были окрашены в разные цвета?</p>
+          <p>В 1879 г. английский математик А. Кэли сформулировал гипотезу. В современной формулировке: <strong>всякий планарный граф 4-раскрашиваем</strong>. Доказать её удалось только в 1976 г. (с помощью компьютера).</p>
+          <div class="draw-note">📊 [Рисунок: схема карты с областями A, B, C и граф-звезда из v₁ к v₂..v₆]</div>
+        `,
+        summary: `
+          <p>Для связного графа: <strong>V(G) = m − n + 1</strong>.</p>
+          <p><strong>Проблема 4 красок:</strong> всякий планарный граф (и любую плоскую карту без анклавов) можно правильно раскрасить в 4 цвета. Сформулирована А. Кэли в 1879 г., доказана в 1976 г.</p>
+        `,
+        action: "Переписать полностью из папки 8 (photo_31) + схема карты."
+      },
+      {
+        id: 14, type: "user", mixed: true, block: "Метрические характеристики графа (твой лист)",
+        file: "Шаг_14_photo_3_(низ_стр)_Дейкстра_эксцентриситет_центр.jpg", srcLabel: "Шаг_14_photo_3",
+        title: "Дейкстра, K-связность, эксцентриситет, радиус, диаметр, центр",
+        text: `<p>У тебя на нижней (правой) странице (метка «10») уже написаны: Алгоритм Дейкстры, K-связный граф, расстояние d(u,v), эксцентриситет e(u), центр, периферия, радиус r(G), диаметр D(G) и пример на 7 вершинах.</p>`,
+        action: "СМЕШАННЫЙ РАЗВОРОТ: Взять только НИЖНЮЮ страницу (метка «10»). Верхняя страница — ДУ."
+      },
+      {
+        id: 15, type: "write", mixed: false, block: "Блок ДМ-2. Начало сетевого планирования (стр. 15)",
+        file: "15.jpg", srcLabel: "Папка 8 · photo_33 (низ)",
+        title: "Сетевое планирование: транспортная сеть, источник s, сток t",
+        text: `
+          <p><em>(Верх страницы — 2-й пример на эксцентриситет с v₅ = ∞ — можно по желанию).</em></p>
+          <p><strong>Опр. Сетевое планирование:</strong></p>
+          <p>Заданный ориентированный граф без параллельных дуг G = (X, U), в котором каждой дуге (xᵢ, xⱼ) поставлено в соответствие неотрицательное число <strong>cᵢⱼ ≥ 0</strong>, называемое пропускной способностью дуги, и такой, что:</p>
+          <ol>
+            <li>Существует ровно 1 вершина <strong>s</strong>, в которую не заходит ни одна дуга (s — источник).</li>
+            <li>Ровно 1 вершина <strong>t</strong>, из которой не выходит ни одна дуга (t — сток).</li>
+          </ol>
+          <p><strong>Опр.</strong> Множество чисел {xᵢⱼ} называется потоком в сети, если выполняются условия а) и б) <em>(они уже есть у тебя в самом верху твоего photo_4!).</em></p>
+        `,
+        summary: `
+          <p><strong>Транспортная сеть G = (X, U):</strong> орграф с весами cᵢⱼ ≥ 0, где есть ровно один <strong>источник s</strong> (нет входящих дуг) и один <strong>сток t</strong> (нет исходящих дуг). Формулы потока у тебя уже есть в начале photo_4.</p>
+        `,
+        action: "Переписать только НИЖНЮЮ часть (определение транспортной сети с s и t) из папки 8 (photo_33)."
+      },
+      {
+        id: 16, type: "user", mixed: true, block: "Потоки в сетях (твой лист)",
+        file: "Шаг_16_photo_4_(верх_стр)_Потоки_разрез_Форд_Фалкерсон.jpg", srcLabel: "Шаг_16_photo_4",
+        title: "Поток в сети, разрез (R, R̅), Теорема Форда–Фалкерсона",
+        text: `<p>На верхней странице (метка «11») у тебя уже полностью написаны условия потока, определение разреза (R, R̅), пропускная способность разреза c(R, R̅) и теорема Форда–Фалкерсона.</p>`,
+        action: "ЦЕЛИКОМ: Взять ВЕРХНЮЮ страницу (метка «11», нижняя страница пустая)."
+      }
+    ];
+
+    const DM_STORAGE_KEY = "dm_notes_done_v1";
+    let dmDoneSet = new Set(JSON.parse(localStorage.getItem(DM_STORAGE_KEY) || "[]"));
+    let dmIdx = 0;
+    const DM_WRITE_STEPS = DM_STEPS.filter(s => s.type === "write");
+    let dmsIdx = 0;
+
+    function dmImgPath(step) {
+      return `./dm_pages/${String(step.id).padStart(2, "0")}.jpg`;
+    }
+
+    function saveDmDone() {
+      localStorage.setItem(DM_STORAGE_KEY, JSON.stringify([...dmDoneSet]));
+      updateDmBadge();
+    }
+
+    function updateDmBadge() {
+      const dmWriteDone = DM_WRITE_STEPS.filter(s => dmDoneSet.has(s.id)).length;
+      const el = document.getElementById("dm-missing-counter");
+      if (el) el.textContent = `Дописано ${dmWriteDone} / ${DM_WRITE_STEPS.length}`;
+      const activeTab = document.querySelector("nav button.active")?.dataset.tab;
+      if (activeTab && activeTab.startsWith("dm-")) {
+        document.getElementById("progress-badge").textContent = `ДМ: Готово ${dmDoneSet.size} / ${DM_STEPS.length}`;
+      }
+    }
+
+    function renderDmStep(idx) {
+      dmIdx = idx;
+      const s = DM_STEPS[idx];
+      const path = dmImgPath(s);
+
+      document.getElementById("dm-filename").textContent = s.file;
+      document.getElementById("dm-source").textContent = s.srcLabel;
+      const img = document.getElementById("dm-img");
+      img.src = path;
+      img.onclick = () => openModal(path, `ДМ · ${s.id}. ${s.title} (${s.srcLabel})`);
+
+      document.getElementById("dm-foot-type").textContent = s.type === "user" ? (s.mixed ? "Твоя тетрадь (смешанный)" : "Твоя тетрадь (целиком)") : "Конспект товарища (папка 8)";
+      document.getElementById("dm-foot-block").textContent = s.block;
+      document.getElementById("dm-foot-open").href = path;
+
+      document.getElementById("dm-counter").textContent = `Шаг ${s.id} из ${DM_STEPS.length}`;
+      const badge = document.getElementById("dm-badge");
+      if (s.type === "write") {
+        badge.className = "step-kind kind-write";
+        badge.textContent = "ДОПИСАТЬ";
+      } else if (s.mixed) {
+        badge.className = "step-kind kind-mixed";
+        badge.textContent = "ТВОЁ · СМЕШАННЫЙ";
+      } else {
+        badge.className = "step-kind kind-user";
+        badge.textContent = "ТВОЁ · ЦЕЛИКОМ";
+      }
+
+      document.getElementById("dm-title").textContent = s.title;
+      document.getElementById("dm-content").innerHTML = s.text;
+      const sBox = document.getElementById("dm-summary-box");
+      if (s.summary) {
+        document.getElementById("dm-summary").innerHTML = s.summary;
+        sBox.classList.remove("hidden");
+      } else {
+        sBox.classList.add("hidden");
+      }
+
+      const act = document.getElementById("dm-action");
+      act.textContent = s.action;
+      act.className = "action-callout " + (s.type === "write" ? "write" : (s.mixed ? "warn" : "info"));
+
+      document.getElementById("btn-dm-prev").disabled = idx === 0;
+      document.getElementById("btn-dm-next").disabled = idx === DM_STEPS.length - 1;
+
+      const doneBtn = document.getElementById("btn-dm-done");
+      if (dmDoneSet.has(s.id)) {
+        doneBtn.textContent = "Готово ✓ (снять)";
+        doneBtn.classList.add("done-btn");
+      } else {
+        doneBtn.textContent = "Отметить готовым";
+        doneBtn.classList.remove("done-btn");
+      }
+
+      const grid = document.getElementById("dm-grid");
+      grid.innerHTML = "";
+      DM_STEPS.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.className = (i === dmIdx ? "chosen " : "") + (dmDoneSet.has(item.id) ? "is-done" : "");
+        btn.innerHTML = `<span class="num">${String(item.id).padStart(2, "0")}</span><span class="tag-dot ${item.type === "user" ? "dot-user" : "dot-write"}"></span><span class="lbl">${item.title}</span>`;
+        btn.onclick = () => { renderDmStep(i); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderDmSmartStep(idx) {
+      dmsIdx = idx;
+      const s = DM_WRITE_STEPS[idx];
+      const path = dmImgPath(s);
+
+      document.getElementById("dms-filename").textContent = s.file;
+      document.getElementById("dms-source").textContent = s.srcLabel;
+      const img = document.getElementById("dms-img");
+      img.src = path;
+      img.onclick = () => openModal(path, `ДМ · ${s.id}. ${s.title} (${s.srcLabel})`);
+
+      document.getElementById("dms-foot-mode").textContent = s.id === 15 ? "Только нижняя часть (определение сети)" : "Полный лист из папки 8";
+      document.getElementById("dms-foot-block").textContent = s.block;
+      document.getElementById("dms-foot-open").href = path;
+
+      document.getElementById("dms-counter").textContent = `Шаг ${s.id} маршрута · (${idx + 1}-й из ${DM_WRITE_STEPS.length} на допис)`;
+      document.getElementById("dms-title").textContent = s.title;
+
+      // Prev user pages
+      const beforeBox = document.getElementById("dms-before-user");
+      const prevUsers = [];
+      let pIdx = DM_STEPS.findIndex(x => x.id === s.id) - 1;
+      while (pIdx >= 0 && DM_STEPS[pIdx].type === "user") {
+        prevUsers.unshift(DM_STEPS[pIdx]);
+        pIdx--;
+      }
+      if (prevUsers.length > 0) {
+        const rangeStr = prevUsers.length === 1 ? `Шаг ${prevUsers[0].id}` : `Шаги ${prevUsers[0].id}–${prevUsers[prevUsers.length - 1].id}`;
+        beforeBox.innerHTML = `⬆️ <strong>Сюда уже вклеены твои (${rangeStr}):</strong> ` + prevUsers.map(u => `<span style="background:#fff; padding:1px 6px; border-radius:5px; border:1px solid #bde3d7; margin-left:4px;">${u.srcLabel}</span>`).join(" ");
+        beforeBox.classList.remove("hidden");
+      } else {
+        beforeBox.classList.add("hidden");
+      }
+
+      document.getElementById("dms-content").innerHTML = s.text;
+      const sBox = document.getElementById("dms-summary-box");
+      if (s.summary) {
+        document.getElementById("dms-summary").innerHTML = s.summary;
+        sBox.classList.remove("hidden");
+      } else {
+        sBox.classList.add("hidden");
+      }
+      document.getElementById("dms-action").textContent = s.action;
+
+      // After user pages
+      const afterBox = document.getElementById("dms-after-user");
+      const nextUsers = [];
+      let k = DM_STEPS.findIndex(x => x.id === s.id) + 1;
+      while (k < DM_STEPS.length && DM_STEPS[k].type === "user") {
+        nextUsers.push(DM_STEPS[k]);
+        k++;
+      }
+      if (nextUsers.length > 0) {
+        afterBox.innerHTML = `<strong>📎 После этого листа вклей свои страницы (${nextUsers.length} шт.):</strong>` +
+          nextUsers.map(u => `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bde3d7; flex-wrap:wrap;">
+              <span style="font-size:0.83rem;"><strong>Шаг ${u.id}</strong> · ${u.srcLabel} — ${u.title}</span>
+              <span style="display:flex; gap:6px;">
+                <button class="outline" style="min-height:28px; padding:0 9px; font-size:0.78rem;" onclick="openModal('${dmImgPath(u)}', '${u.id}. ${u.title} (${u.srcLabel})')">👁 Фото</button>
+                <button class="outline" style="min-height:28px; padding:0 9px; font-size:0.78rem; color:var(--green-dark); border-color:#94c8bb;" onclick="switchTab('dm-route', ${u.id - 1})">К шагу →</button>
+              </span>
+            </div>
+          `).join("") + (idx + 1 < DM_WRITE_STEPS.length ? `<div style="font-size:0.84rem; padding-top:2px;">👉 <strong>После вклейки переходи к Шагу ${DM_WRITE_STEPS[idx + 1].id}:</strong> ${DM_WRITE_STEPS[idx + 1].title}</div>` : "");
+        afterBox.classList.remove("hidden");
+      } else {
+        afterBox.classList.add("hidden");
+      }
+
+      document.getElementById("btn-dms-prev").disabled = idx === 0;
+      document.getElementById("btn-dms-next").disabled = idx === DM_WRITE_STEPS.length - 1;
+
+      const doneBtn = document.getElementById("btn-dms-done");
+      if (dmDoneSet.has(s.id)) {
+        doneBtn.textContent = "Дописано ✓ (снять)";
+        doneBtn.classList.add("done-btn");
+      } else {
+        doneBtn.textContent = "Дописал ✓";
+        doneBtn.classList.remove("done-btn");
+      }
+
+      const grid = document.getElementById("dms-grid");
+      grid.innerHTML = "";
+      // Show initial user pages 1-7 before step 8!
+      const initBtn = document.createElement("button");
+      initBtn.style.cssText = "background:#e5f6ef; border-color:#7cc7af; color:#054d3f; font-weight:650;";
+      initBtn.innerHTML = `<span class="num" style="color:var(--green);">📎</span><span class="lbl">Твои: 1–7 → далее 8</span>`;
+      initBtn.onclick = () => { switchTab("dm-route", 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      grid.appendChild(initBtn);
+
+      DM_WRITE_STEPS.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.className = (i === dmsIdx ? "chosen " : "") + (dmDoneSet.has(item.id) ? "is-done" : "");
+        btn.innerHTML = `<span class="num">${String(item.id).padStart(2, "0")}</span><span class="tag-dot dot-write"></span><span class="lbl">${item.title}</span>`;
+        btn.onclick = () => { renderDmSmartStep(i); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        grid.appendChild(btn);
+
+        const afterUser = [];
+        let m = DM_STEPS.findIndex(x => x.id === item.id) + 1;
+        while (m < DM_STEPS.length && DM_STEPS[m].type === "user") {
+          afterUser.push(DM_STEPS[m]);
+          m++;
+        }
+        if (afterUser.length > 0) {
+          const uBtn = document.createElement("button");
+          uBtn.style.cssText = "background:#e5f6ef; border-color:#7cc7af; color:#054d3f; font-weight:650;";
+          const rangeStr = afterUser.length === 1 ? `${afterUser[0].id}` : `${afterUser[0].id}–${afterUser[afterUser.length - 1].id}`;
+          const nextId = (i + 1 < DM_WRITE_STEPS.length) ? ` → далее ${DM_WRITE_STEPS[i + 1].id}` : "";
+          uBtn.innerHTML = `<span class="num" style="color:var(--green);">📎</span><span class="lbl">Вклей свои: ${rangeStr}${nextId}</span>`;
+          uBtn.onclick = () => { switchTab("dm-route", afterUser[0].id - 1); window.scrollTo({ top: 0, behavior: "smooth" }); };
+          grid.appendChild(uBtn);
+        }
+      });
+    }
+
+    document.getElementById("btn-dm-prev").onclick = () => { if (dmIdx > 0) renderDmStep(dmIdx - 1); };
+    document.getElementById("btn-dm-next").onclick = () => { if (dmIdx < DM_STEPS.length - 1) renderDmStep(dmIdx + 1); };
+    document.getElementById("btn-dm-done").onclick = () => {
+      const id = DM_STEPS[dmIdx].id;
+      if (dmDoneSet.has(id)) dmDoneSet.delete(id); else dmDoneSet.add(id);
+      saveDmDone();
+      renderDmStep(dmIdx);
+    };
+    document.getElementById("btn-dm-next-undone").onclick = () => {
+      const idx = DM_STEPS.findIndex(s => !dmDoneSet.has(s.id));
+      renderDmStep(idx >= 0 ? idx : 0);
+    };
+    document.getElementById("btn-dms-prev").onclick = () => { if (dmsIdx > 0) renderDmSmartStep(dmsIdx - 1); };
+    document.getElementById("btn-dms-next").onclick = () => { if (dmsIdx < DM_WRITE_STEPS.length - 1) renderDmSmartStep(dmsIdx + 1); };
+    document.getElementById("btn-dms-done").onclick = () => {
+      const id = DM_WRITE_STEPS[dmsIdx].id;
+      if (dmDoneSet.has(id)) dmDoneSet.delete(id); else dmDoneSet.add(id);
+      saveDmDone();
+      renderDmSmartStep(dmsIdx);
+    };
+    document.getElementById("btn-dm-smart-next-undone").onclick = () => {
+      const idx = DM_WRITE_STEPS.findIndex(s => !dmDoneSet.has(s.id));
+      renderDmSmartStep(idx >= 0 ? idx : 0);
+    };
+
+    updateDmBadge();
 
     updateProgressBadge();
     renderStep(0);
